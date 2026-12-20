@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#111}iframe{width:412px;height:880px;border:0}</style></head>
+<body><iframe id="f" src="index.html"></iframe>
+<script>
+var q = new URLSearchParams(location.search);
+var route = q.get('r') || 'home', prm = q.get('p') ? JSON.parse(q.get('p')) : {};
+var f = document.getElementById('f');
+f.onload = function () {
+  setTimeout(function () {
+    var w = f.contentWindow;
+    var files = ['adhkar','asma','hajj','duas','prophets','ghazawat','miracles','qisas','sahaba',
+                 'books_index','ruqyah','daily','pages','quiz','cities','fasting','audio','reciters','editions'];
+    var done = 0, total = files.length;
+    function go() {
+      try {
+        w.App.store.set('onboarded', true);
+        w.App.go(route, prm, true);
+      } catch (e) { document.title = 'ERR ' + e; }
+      setTimeout(function () {
+        var d = w.document;
+        document.title = 'R=' + w.App.state.route + ' items=' + d.querySelectorAll('.item').length +
+          ' thumbs=' + d.querySelectorAll('.thumb img').length + ' h=' + d.body.innerHTML.length;
+      }, 2500);
+    }
+    files.forEach(function (n) {
+      fetch('data/' + n + '.json').then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { if (j) w.App.state.data['data/' + n + '.json'] = j; })
+        .catch(function () {}).then(function () { if (++done === total) go(); });
+    });
+  }, 2200);
+};
+</script></body></html>

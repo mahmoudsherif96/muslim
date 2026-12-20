@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;background:#000}iframe{border:0;display:block;width:390px;height:844px}</style></head>
+<body><script>
+try{localStorage.setItem('muslim.onboarded','true');}catch(e){}
+var q=new URLSearchParams(location.search), r=q.get('r')||'home', sc=parseInt(q.get('scroll')||'0',10), ck=q.get('click')||'';
+if(q.get('bm')==='1'){try{localStorage.setItem('muslim.bookmarks',JSON.stringify([
+ {n:2,a:255,name:'البقرة',when:'٢٦ جمادى الآخرة ١٤٤٨هـ',ts:1},
+ {n:18,a:10,name:'الكهف',when:'٢٦ جمادى الآخرة ١٤٤٨هـ',ts:2},
+ {n:36,a:58,name:'يس',when:'٢٥ جمادى الآخرة ١٤٤٨هـ',ts:3},
+ {n:55,a:13,name:'الرحمن',when:'٢٤ جمادى الآخرة ١٤٤٨هـ',ts:4}]));}catch(e){}}
+var raw=location.search.indexOf('s=')>=0?location.search.slice(location.search.indexOf('s=')):('s='+r);
+var f=document.createElement('iframe'); f.src='index.html?'+raw; document.body.appendChild(f);
+f.onload=function(){ setTimeout(function(){
+  try{ var w=f.contentWindow, d=f.contentDocument;
+    if(ck){ var els=d.querySelectorAll('button,div.item,a,span'); for(var i=0;i<els.length;i++){ var t=(els[i].textContent||'').trim(); if(t===ck){ els[i].click(); break; } } }
+    setTimeout(function(){ try{ if(sc){ var v=d.getElementById('view'); if(v) v.scrollTop=sc; w.scrollTo(0,sc);} }catch(e){} }, 900);
+  }catch(e){}
+}, 1700); };
+</script></body></html>

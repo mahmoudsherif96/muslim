@@ -1,0 +1,25 @@
+<!doctype html><html dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Amiri;src:url(fonts/Amiri-700.woff2) format('woff2');font-weight:700}
+@font-face{font-family:Cairo;src:url(fonts/Cairo-600.woff2) format('woff2');font-weight:600}
+body{background:#efe7d8;margin:0;padding:16px;font-family:Cairo,sans-serif}
+.row{display:flex;gap:14px;justify-content:center}
+figure{margin:0;text-align:center}
+figcaption{font:12px Cairo;color:#5b4b33;margin-top:6px}
+img{width:240px;height:340px;display:block;border-radius:4px;box-shadow:0 3px 10px rgba(0,0,0,.22)}
+</style></head><body>
+<div class="row" id="r"></div>
+<script>window.App={};</script>
+<script src="js/covers2.js"></script>
+<script>
+var S=[['quran','سورة الكهف'],['adhkar','أذكار الصباح والمساء'],['ghazwa','غزوة بدر الكبرى'],
+       ['prophet','يوسف عليه السلام'],['hadith','صحيح البخاري'],['dua','دعاء القنوت']];
+var r=document.getElementById('r');
+S.forEach(function(s){
+  var f=document.createElement('figure'), im=document.createElement('img'), c=document.createElement('figcaption');
+  im.src=App.cover2(s[0],s[1],'',s[0]+s[1]);
+  c.textContent=s[1];
+  f.appendChild(im);f.appendChild(c);r.appendChild(f);
+});
+document.title='ok';
+</script></body></html>

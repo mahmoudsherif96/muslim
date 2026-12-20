@@ -1,0 +1,35 @@
+/* جسر الأسماء: الشاشات بتستخدم --fs-xs..--fs-xl و --r-s..--r-l،
+   والقيم الحقيقية كلها من عقد التصميم في tokens2.css (ملف واحد مصدر الحقيقة). */
+:root{
+  --fs-xs: var(--fs-11, 11px);
+  --fs-s:  var(--fs-13, 13px);
+  --fs-m:  var(--fs-15, 15px);
+  --fs-l:  var(--fs-18, 18px);
+  --fs-xl: var(--fs-24, 24px);
+  --r-s: var(--r-8, 8px);
+  --r-m: var(--r-14, 14px);
+  --r-l: var(--r-28, 28px);
+}
+
+/* الهيرو: «بعد» فوق، الرقم الكبير، الوحدة صغيرة — مش كلمة واحدة لازقة */
+body .hero-count{display:flex;flex-direction:column;align-items:flex-start;gap:0;text-align:right;
+  font-size:var(--fs-13);color:var(--muted);line-height:1.15;flex:0 0 auto;}
+body .hero-count .hc-l{font-size:var(--fs-13);opacity:.85;}
+body .hero-count b{font-size:var(--fs-32);font-weight:700;color:var(--text);direction:rtl;letter-spacing:0;}
+body .hero-count .hc-u{font-size:var(--fs-11);opacity:.8;margin-top:1px;}
+body .hero-top > div:first-child{min-width:0;}
+body .hero-prayer{line-height:1.15;}
+/* أغلفة المحتوى: الصورة تملأ الإطار */
+body .cv-img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit;}
+body .item .num.thumb{width:44px;height:60px;border-radius:var(--r-8);overflow:hidden;padding:0;background:none;}
+body .item .num.thumb img{width:44px;height:60px;object-fit:cover;border-radius:var(--r-8);}
+/* سهم الصف: SVG، مضمون إنه مش بيتقلب */
+body .item .arrow{display:flex;align-items:center;justify-content:center;flex:0 0 18px;opacity:.45;}
+body .item .arrow svg{display:block;}
+/* الهيرو: «القادمة» سطر واحد + مسافة ٤px بين الكلمة والرقم */
+body .hero-label{white-space:nowrap;}
+body .hero-count{gap:4px;}
+/* الأسماء الحسنى: ٣ أعمدة والرقم شارة في الركن */
+body .grid.name-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+body .grid .tile.name-tile{width:auto;position:relative;min-height:74px;padding:10px 6px;border-radius:var(--r-m);}
+body .name-num{position:absolute;top:5px;left:6px;font-size:var(--fs-11);color:var(--muted);opacity:.75;}

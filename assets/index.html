@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1A0F2B">
+<title>مسلم</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/d1.css">
+<link rel="stylesheet" href="css/d2.css">
+<link rel="stylesheet" href="css/d3.css">
+<link rel="stylesheet" href="css/tokens2.css">
+</head>
+<body class="theme-dark">
+
+<div id="splash">
+  <div class="sp-wrap">
+    <div class="sp-mark">
+      <svg viewBox="0 0 120 120" width="96" height="96" aria-hidden="true">
+        <circle cx="60" cy="60" r="55" fill="none" stroke="#D8B26A" stroke-opacity=".35" stroke-width="1"/>
+        <path d="M78 30a32 32 0 1 0 0 60 26 26 0 1 1 0-60z" fill="#D8B26A"/>
+        <circle cx="88" cy="44" r="4" fill="#EBD9AE"/>
+      </svg>
+    </div>
+    <div class="sp-title">مسلم</div>
+    <div class="sp-sub">القرآن · السنة · الأذكار</div>
+    <div style="margin-top:12px;font-size:13px;color:#F6EEDD;letter-spacing:.2px;text-shadow:0 1px 8px rgba(0,0,0,.55)">تطوير وتصميم: محمود شريف</div>
+    <div class="sp-load"><span></span></div>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <header id="topbar">
+    <button id="btn-back" class="icon-btn hidden" aria-label="رجوع">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="tb-title-wrap">
+      <div id="tb-title">مسلم</div>
+      <div id="tb-sub"></div>
+    </div>
+    <button id="btn-search" class="icon-btn" aria-label="بحث">
+      <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </header>
+
+  <div id="diag-strip" class="hidden"></div>
+
+  <main id="view"></main>
+
+  <nav id="tabbar">
+    <button class="tab" data-nav="home">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+      <span>الرئيسية</span>
+    </button>
+    <button class="tab" data-nav="quran">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 7h7M8 11h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <span>القرآن</span>
+    </button>
+    <button class="tab" data-nav="prayer">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 20V11a6 6 0 0 1 12 0v9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 20v-5a2 2 0 0 1 4 0v5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+      <span>المواقيت</span>
+    </button>
+    <button class="tab" data-nav="adhkar">
+      <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <span>الأذكار</span>
+    </button>
+    <button class="tab" data-nav="more">
+      <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="6" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="18" cy="12" r="1.8" fill="currentColor"/></svg>
+      <span>المزيد</span>
+    </button>
+  </nav>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<div id="sheet" class="sheet hidden"><div class="sheet-inner"></div></div>
+
+<script>
+/* fail-safe: القشرة تظهر دائمًا حتى لو فشل تحميل أي سكربت أو بيانات */
+(function () {
+  setTimeout(function () {
+    try {
+      var sp = document.getElementById('splash'), ap = document.getElementById('app');
+      if (sp && sp.className.indexOf('hidden') === -1) {
+        sp.className += ' hidden';
+        if (ap) ap.className = ap.className.replace('hidden', '');
+        var v = document.getElementById('view');
+        if (v && !v.children.length) {
+          v.innerHTML = '<div class="card"><div style="font-weight:700;font-size:15px">تعذر بدء التطبيق</div>' +
+            '<div class="muted" style="margin-top:6px">أغلق التطبيق وافتحه مرة أخرى. إن تكرر الخطأ فالملفات ناقصة.</div></div>';
+        }
+      }
+    } catch (e) {}
+  }, 4000);
+})();
+</script>
+<script type="module">
+  import init, { brotliDec } from './js/brotli-dec.js';
+  init('./js/brotli-dec.wasm').then(function () { window.BrotliDec = brotliDec; }).catch(function () { window.BrotliDec = null; });
+</script>
+<script src="js/core.js"></script>
+<script src="js/hijri_net.js"></script>
+<script src="js/prophet_bab.js"></script>
+<script src="js/covers.js"></script>
+<script src="js/covers2.js"></script>
+<script src="js/s1.js"></script>
+<script src="js/s2.js"></script>
+<script src="js/s3.js"></script>
+<script src="js/s4.js"></script>
+<script src="js/s5.js"></script>
+<script src="js/faraid.js"></script>
+<script src="js/s1b.js"></script>
+<script src="js/s2b.js"></script>
+<script src="js/s1c.js"></script>
+<script src="js/s7.js"></script>
+<script src="js/s8.js"></script>
+<script src="js/s9.js"></script>
+<script src="js/s6.js"></script>
+<script src="js/diag.js"></script>
+<script src="js/s12.js"></script>
+<script src="js/s13.js"></script>
+<script src="js/s14.js"></script>
+<script src="js/s15.js"></script>
+<script src="js/s16.js"></script>
+<script src="js/s17.js"></script>
+<script src="js/s18.js"></script>
+<script src="js/s19.js"></script>
+<script src="js/mosque.js"></script>
+<script src="js/ramadan.js"></script>
+<script src="js/searchbooks.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#06070A">
+
+    <ImageView
+        android:id="@+id/bgImg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:src="@drawable/adhan_photo"
+        android:contentDescription="منارة المسجد النبوي" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/adhan_scrim" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:orientation="vertical"
+        android:gravity="center">
+
+        <TextView
+            android:id="@+id/tvAdhan"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="أذان"
+            android:textColor="#F8E9C1"
+            android:textSize="100sp"
+            android:fontFamily="serif"
+            android:shadowColor="#99000000"
+            android:shadowRadius="9"
+            android:shadowDx="0"
+            android:shadowDy="3" />
+
+        <TextView
+            android:id="@+id/tvPrayer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:textColor="#D8B458"
+            android:textSize="46sp"
+            android:fontFamily="serif"
+            android:shadowColor="#99000000"
+            android:shadowRadius="8"
+            android:shadowDx="0"
+            android:shadowDy="2" />
+
+        <View
+            android:layout_width="96dp"
+            android:layout_height="1.5dp"
+            android:layout_marginTop="26dp"
+            android:background="#C9A227" />
+    </LinearLayout>
+
+    <ImageButton
+        android:id="@+id/btnClose"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_gravity="top|left"
+        android:layout_margin="22dp"
+        android:background="@drawable/close_ring"
+        android:contentDescription="إغلاق"
+        android:src="@drawable/close_x" />
+</FrameLayout>

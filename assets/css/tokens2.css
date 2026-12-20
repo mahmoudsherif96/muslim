@@ -1,0 +1,154 @@
+/* ============================================================
+   مسلم — طبقة التوكنز (Design Tokens v1)
+   تُحمَّل بعد app.css وملف الثيم. لا تغيّر أي HTML.
+   كل القيم هنا هي «العقد» اللي الباني ينفذه حرفياً.
+   ============================================================ */
+
+body{
+  /* ---------- ١) سلم الخطوط: ٦ أحجام ---------- */
+  --fs-11:11px;   /* micro: تسمية التاب بار، شارات */
+  --fs-13:13px;   /* caption: وصف تحت العنوان، تسميات */
+  --fs-15:15px;   /* body: النص العادي وعناوين الصفوف */
+  --fs-18:18px;   /* title: عنوان قسم داخل الشاشة */
+  --fs-24:24px;   /* display: عنوان الشاشة، أرقام الهيرو */
+  --fs-32:32px;   /* hero: رقم الصلاة القادمة */
+
+  /* ---------- ٢) أنصاف الأقطار: ٣ + حبة ---------- */
+  --r-8:8px;      /* شارات، أيقونات صغيرة */
+  --r-14:14px;    /* كروت، أزرار، حقول */
+  --r-28:28px;    /* شيت، غلاف، صورة كبيرة */
+  --r-pill:999px; /* الحبات فقط */
+
+  /* ---------- ٣) المسافات ---------- */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px;
+
+  /* ---------- ٤) الارتفاعات ---------- */
+  --h-topbar:56px; --h-tabbar:64px; --h-row:56px; --h-touch:44px;
+}
+
+/* ---------- ٥) الألوان: أخضر واحد + ذهبي ---------- */
+body.light,body.t-ivory,body.t-mint,body.t-sky,body.t-blush,body.t-stone{
+  --gold:#0F6B5F; --gold2:#0F6B5F; --gold3:#0A5148;   /* الأخضر الوحيد */
+  --tint:rgba(15,107,95,.08); --tint2:rgba(15,107,95,.14);
+  --line2:rgba(15,107,95,.24);
+  --muted:#5F6B68;                                    /* أغمق: تباين ٤.٨:١ */
+  --deco:#C9A96A;                                     /* الذهبي للزخرفة فقط */
+}
+body:not(.light){                                     /* الوضع الليلي */
+  --gold:#5FD3B4; --gold2:#8FE6CD; --gold3:#3FB79A;
+  --tint:rgba(95,211,180,.12); --tint2:rgba(95,211,180,.20);
+  --line2:rgba(95,211,180,.30);
+  --muted:#A3B4AF;
+  --deco:#D9BE85;
+}
+
+/* ============ التطبيق ============ */
+body{font-size:var(--fs-15);line-height:1.7;}
+body #view{padding:var(--sp-3) var(--sp-4) calc(var(--h-tabbar) + 120px);}
+
+/* ---------- الهيدر ---------- */
+body #topbar{min-height:var(--h-topbar);align-items:center;
+  padding:calc(env(safe-area-inset-top) + var(--sp-2)) var(--sp-4) var(--sp-2);}
+body #tb-title{font-size:var(--fs-24);font-weight:700;line-height:1.25;}
+body #tb-sub{font-size:var(--fs-13);margin-top:2px;}
+body .icon-btn{width:var(--h-touch);height:var(--h-touch);border-radius:var(--r-8);
+  display:flex;align-items:center;justify-content:center;}
+
+/* ---------- التاب بار ---------- */
+body #tabbar{height:calc(var(--h-tabbar) + env(safe-area-inset-bottom));}
+body .tab{font-size:var(--fs-11);gap:var(--sp-1);padding:var(--sp-2) 0;min-height:var(--h-touch);}
+body #tabbar:before{bottom:calc(var(--h-tabbar) + env(safe-area-inset-bottom));}
+
+/* ---------- الأقسام والكروت ---------- */
+body .section-title{font-size:var(--fs-18);font-weight:700;
+  margin:var(--sp-5) var(--sp-1) var(--sp-3);gap:var(--sp-2);}
+body .section-title:before{width:3px;height:16px;border-radius:var(--r-pill);}
+body .card{border-radius:var(--r-14);padding:var(--sp-4);}
+body .list{border-radius:var(--r-14);overflow:hidden;}
+body .muted{font-size:var(--fs-13);}
+
+/* ---------- الصفوف ---------- */
+body .item{min-height:var(--h-row);padding:var(--sp-3) var(--sp-4);gap:var(--sp-3);align-items:center;}
+body .item .t{font-size:var(--fs-15);font-weight:600;line-height:1.45;}
+body .item .s{font-size:var(--fs-13);line-height:1.45;margin-top:1px;}
+body .item .num{width:38px;height:38px;border-radius:var(--r-8);display:flex;
+  align-items:center;justify-content:center;flex:0 0 38px;}
+body .item .arrow{font-size:var(--fs-18);opacity:.35;}
+
+/* ---------- الأزرار والشارات ---------- */
+body .btn{height:var(--h-touch);border-radius:var(--r-14);font-size:var(--fs-15);
+  font-weight:600;padding:0 var(--sp-4);}
+body .badge{font-size:var(--fs-11);padding:3px 10px;border-radius:var(--r-pill);}
+
+/* ---------- الهيرو ---------- */
+body .hero{border-radius:var(--r-28);padding:var(--sp-5);}
+body .hero-label{font-size:var(--fs-13);}
+body .hero-prayer{font-size:var(--fs-24);font-weight:700;margin-top:var(--sp-1);}
+body .hero-time{font-size:var(--fs-18);margin-top:2px;}
+body .hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--sp-3);}
+body .hero-count{display:flex;flex-direction:column;align-items:flex-start;gap:2px;
+  font-size:var(--fs-11);text-align:right;padding-bottom:0;flex:0 0 auto;}
+body .hero-count b{font-size:var(--fs-24);font-weight:700;line-height:1.1;margin-top:0;}
+body .hero-dates{font-size:var(--fs-11);margin-top:var(--sp-3);}
+
+/* ---------- إصلاحات ---------- */
+body .item .grow{min-width:0;}
+body .row{min-width:0;} body .row > *{min-width:0;}
+body .clamp2,body .item .t.clamp2{white-space:normal;overflow:hidden;display:-webkit-box;
+  -webkit-box-orient:vertical;-webkit-line-clamp:2;}
+body .empty{font-size:var(--fs-15);color:var(--muted);padding:var(--sp-5) var(--sp-4);
+  text-align:center;border:1px dashed var(--line);border-radius:var(--r-14);}
+
+/* ============================================================
+   ٦) خريطة المكوّنات: كل عنصر وحجمه من السلم (من القياس الفعلي)
+   ============================================================ */
+body .badge{font-size:var(--fs-11);}                    /* 10  → 11  */
+body #tabbar .tab{font-size:var(--fs-11);}               /* 10.5 → 11 */
+body .tile .ts,body .ts{font-size:var(--fs-11);}         /* 11  → 11  */
+body #tb-sub{font-size:var(--fs-13);}                    /* 11  → 13  */
+body .item .s,body .s.ellipsis{font-size:var(--fs-13);}  /* 11.5 → 13 */
+body .muted,body span.muted{font-size:var(--fs-13);}     /* 12  → 13  */
+body .btn.sm{font-size:var(--fs-13);}                    /* 12  → 13  */
+body .num{font-size:var(--fs-13);}                       /* 12  → 13  */
+body .section-title{font-size:var(--fs-18);}             /* 12  → 18  */
+body .item .t,body .t.ellipsis{font-size:var(--fs-15);}  /* 14  → 15  */
+body .nm,body .tm{font-size:var(--fs-15);}               /* 14  → 15  */
+body .hero-time{font-size:var(--fs-18);}                 /* 15  → 18  */
+body .daily-ayah{font-size:var(--fs-18);line-height:1.9;}/* 19  → 18  */
+body .daily-ref,body .hero-label{font-size:var(--fs-13);}/* 11.5 → 13 */
+body #tb-title{font-size:var(--fs-24);}                  /* 16.5 → 24 */
+body .hero-prayer{font-size:var(--fs-24);}               /* 26  → 24  */
+body .hero-count b{font-size:var(--fs-32);}              /* 20  → 32  */
+body .grid .tile .tt{font-size:var(--fs-15);}            /* 13.5 → 15 */
+
+/* ٧) إصلاح القصّ: في شاشة الغزوات بس، الوصف سطرين بدل قصّ أفقي */
+body.route-ghazawat .item .s.ellipsis{white-space:normal;overflow:hidden;display:-webkit-box;
+  -webkit-box-orient:vertical;-webkit-line-clamp:2;}
+
+/* ============================================================
+   ٨) طبقة الإثبات: تفرض السلم فوق كل الثيمات الاثني عشر.
+   في البناء الحقيقي بتتحول لتوكنز في :root بدون !important.
+   ============================================================ */
+body #tb-title{font-size:var(--fs-24)!important;}
+body #tb-sub{font-size:var(--fs-13)!important;}
+body .section-title{font-size:var(--fs-18)!important;}
+body .item .t,body .t.ellipsis{font-size:var(--fs-15)!important;}
+body .item .s,body .s.ellipsis{font-size:var(--fs-13)!important;}
+body .ts{font-size:var(--fs-11)!important;}
+body .tt{font-size:var(--fs-15)!important;}
+body .muted{font-size:var(--fs-13)!important;}
+body .badge{font-size:var(--fs-11)!important;}
+body #tabbar .tab{font-size:var(--fs-11)!important;}
+body .num{font-size:var(--fs-13)!important;}
+body .btn.sm{font-size:var(--fs-13)!important;}
+body .nm,body .tm{font-size:var(--fs-15)!important;}
+body .hero-prayer{font-size:var(--fs-24)!important;}
+body .hero-time{font-size:var(--fs-18)!important;}
+body .hero-count b{font-size:var(--fs-32)!important;}
+body .daily-ayah{font-size:var(--fs-18)!important;}
+body .hero-label,body .daily-ref,body .hero-dates{font-size:var(--fs-13)!important;}
+
+body .card,body .list,body .item,body .btn,body .sheet-inner{border-radius:var(--r-14)!important;}
+body .icon-btn,body .item .num,body .badge,body .grid .tile{border-radius:var(--r-8)!important;}
+body .hero,body .cover,body .cv-img{border-radius:var(--r-28)!important;}
+body .badge,body .chip,body .pill{border-radius:var(--r-pill)!important;}

@@ -1,0 +1,17 @@
+<!doctype html><html dir="rtl"><head><meta charset="utf-8">
+<style>body{background:#F3EDE1;font-family:sans-serif;margin:0;padding:14px}
+.g{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.g img{width:100%;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.14)}
+h3{font:14px sans-serif;color:#2B2118;margin:4px 0 8px}</style></head><body>
+<h3>أغلفة مولّدة — ٣٦ غلاف من عناوين حقيقية</h3><div class="g" id="g"></div>
+<script>window.App={};</script>
+<script src="js/covers.js"></script>
+<script>
+var t=['الفاتحة','صحيح البخاري','أذكار الصباح','أذكار المساء','الرحمن','الملك','الكهف','يس',
+'غزوة بدر','غزوة أحد','غزوة الخندق','غزوة خيبر','آدم','نوح','إبراهيم','موسى','عيسى','يوسف',
+'الرحيم','اللطيف','الحكيم','الودود','الغفور','الرزاق','الطواف','السعي','عرفة','رمي الجمرات',
+'أذكار النوم','دعاء القنوت','الرقية الشرعية','أسماء الله','حج','عمرة','توبة','صبر'];
+var g=document.getElementById('g');
+for(var i=0;i<t.length;i++){var im=document.createElement('img');im.src=App.coverURI(t[i],'',t[i]+i);g.appendChild(im);}
+document.title='covers='+g.children.length;
+</script></body></html>
