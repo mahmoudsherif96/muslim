@@ -1,5 +1,176 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مسلم — قيد التجهيز</title></head>
-<body><p>الصفحة قيد التجهيز.</p></body></html>
+<title>مسلم — تطبيق القرآن والأذان والأذكار للاندرويد</title>
+<meta name="description" content="مسلم: القرآن الكريم، مواقيت الصلاة والأذان، الأذكار، الحديث، والمكتبة — يشتغل من غير إنترنت. نزّل التطبيق مباشرة، مجانًا.">
+<meta name="theme-color" content="#F5F6F4">
+<meta property="og:title" content="مسلم — تطبيق القرآن والأذان والأذكار">
+<meta property="og:description" content="القرآن الكريم ومواقيت الصلاة والأذكار والحديث — يشتغل من غير إنترنت.">
+<meta property="og:type" content="website">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preload" href="fonts/Cairo-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Cairo';src:url('fonts/Cairo-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Cairo';src:url('fonts/Cairo-700.woff2') format('woff2');font-weight:700;font-display:swap}
+:root{
+  --bg:#F5F6F4; --card:#FFFFFF; --soft:#EEF2EE;
+  --ink:#13251C; --muted:#5A7264;
+  --green:#0F6B5F; --green-d:#0B5349;
+  --gold:#C9A24B; --gold-soft:#F3E9D2;
+  --line:rgba(19,37,28,.10);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;font-size:16.5px;line-height:1.85}
+a{color:var(--green);text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+
+/* ---------- hero ---------- */
+.hero{padding:30px 0 6px;text-align:center}
+.hero img.icon{width:96px;height:96px;border-radius:23px;margin:0 auto 14px;border:1px solid var(--line);box-shadow:0 8px 22px rgba(15,107,95,.14)}
+h1{font-size:36px;line-height:1.3;margin:0 0 6px;font-weight:700;letter-spacing:.4px}
+.tag{margin:0 auto;max-width:32ch;color:var(--muted);font-size:16.5px}
+.dl{display:inline-flex;align-items:center;gap:10px;margin:22px 0 10px;background:var(--green);color:#fff;font-weight:700;font-size:19px;padding:15px 40px;border-radius:14px;box-shadow:0 8px 18px rgba(15,107,95,.28)}
+.dl:active{transform:translateY(1px);background:var(--green-d)}
+.dl svg{width:22px;height:22px}
+.meta{color:var(--muted);font-size:14px;margin:6px 0 0}
+.meta b{color:var(--ink);font-weight:700}
+.badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.badges span{font-size:13px;color:var(--green);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 13px}
+
+/* ---------- sections ---------- */
+section{margin:34px 0}
+h2{font-size:20px;margin:0 0 14px;font-weight:700;display:flex;align-items:center;gap:9px}
+h2:before{content:"";width:20px;height:3px;border-radius:2px;background:var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding-right:46px;margin-bottom:16px;font-size:16px}
+ol.steps li:last-child{margin-bottom:0}
+ol.steps li:before{content:counter(s);position:absolute;right:0;top:3px;width:31px;height:31px;border-radius:50%;background:var(--gold-soft);color:#7A5B12;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(201,162,75,.45)}
+ol.steps b{font-weight:700}
+
+/* ---------- screenshots ---------- */
+.shots{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.shots figure{flex:0 0 168px;margin:0;scroll-snap-align:start}
+.shots img{width:168px;height:auto;border-radius:16px;border:1px solid var(--line);background:var(--card);box-shadow:0 4px 14px rgba(19,37,28,.08)}
+.shots figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:6px}
+
+/* ---------- contents ---------- */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.grid div{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:11px 14px;font-size:15.5px;font-weight:700}
+.grid span{display:block;color:var(--muted);font-size:13.5px;font-weight:400;line-height:1.7}
+
+/* ---------- contact + footer ---------- */
+.contact .card{text-align:center}
+.wa{display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:var(--green);color:#fff;padding:12px 26px;border-radius:12px;font-weight:700}
+footer{border-top:1px solid var(--line);margin-top:36px;padding:18px 0 34px;color:var(--muted);font-size:13px;text-align:center}
+details{margin-top:12px;text-align:right}
+details summary{cursor:pointer;color:var(--muted)}
+details div{margin-top:8px;line-height:2}
+details code{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;word-break:break-all;direction:ltr;display:inline-block;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <img class="icon" src="icon-192.png" alt="أيقونة تطبيق مسلم" width="96" height="96">
+  <h1>مسلم</h1>
+  <p class="tag">القرآن الكريم والسنة والأذكار — كله جوه التطبيق، وبيفتح من غير نت.</p>
+  <a class="dl" href="muslim.apk" download>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 10.5L12 15l4.5-4.5M4 20.5h16"/></svg>
+    نزّل التطبيق
+  </a>
+  <p class="meta">النسخة <b>٢.٢</b> · <b>١٦ ميجا</b> · أندرويد <b>٥.٠</b> وأحدث</p>
+  <div class="badges"><span>مجاني بالكامل</span><span>من غير إعلانات</span><span>من غير حساب</span></div>
+</header>
+
+<section>
+  <h2>بعد ما تنزّل — تلات خطوات</h2>
+  <div class="card">
+    <ol class="steps">
+      <li>افتح الملف اللي نزّلته. لو الجهاز رفض وقال <b>«التثبيت من مصادر غير معروفة»</b>، اضغط «الإعدادات» واسمح للمتصفح أو لمدير الملفات بالتثبيت <b>مرة واحدة بس</b>.</li>
+      <li>ارجع للشاشة اللي قبلها واضغط <b>«تثبيت»</b>.</li>
+      <li>لو ظهر تحذير <b>Play Protect</b> إن التطبيق «غير معروف»، اضغط <b>«مزيد من التفاصيل»</b> بعدين <b>«تثبيت على أي حال»</b>. التحذير ده بيظهر لأي تطبيق مش من متجر جوجل.</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <h2>من جوه التطبيق</h2>
+  <div class="shots">
+    <figure><img src="screens/01.webp" alt="شاشة القرآن الكريم" loading="lazy" width="168" height="373"><figcaption>القرآن الكريم</figcaption></figure>
+    <figure><img src="screens/02.webp" alt="شاشة مواقيت الصلاة" loading="lazy" width="168" height="373"><figcaption>مواقيت الصلاة</figcaption></figure>
+    <figure><img src="screens/03.webp" alt="شاشة الأذكار" loading="lazy" width="168" height="373"><figcaption>الأذكار</figcaption></figure>
+    <figure><img src="screens/04.webp" alt="شاشة المكتبة" loading="lazy" width="168" height="373"><figcaption>المكتبة</figcaption></figure>
+    <figure><img src="screens/05.webp" alt="شاشة الصلاة على النبي" loading="lazy" width="168" height="373"><figcaption>الصلاة على النبي</figcaption></figure>
+    <figure><img src="screens/06.webp" alt="شاشة الإعدادات" loading="lazy" width="168" height="373"><figcaption>الإعدادات</figcaption></figure>
+  </div>
+</section>
+
+<!-- مكان الفيديو: لما الفيديو القصير يخلص، ارفع explainer.mp4 هنا وفك التعليق
+<section>
+  <h2>فيديو قصير</h2>
+  <div class="card"><video controls preload="none" poster="screens/01.webp" style="width:100%;border-radius:12px"><source src="explainer.mp4" type="video/mp4"></video></div>
+</section>
+-->
+
+<section>
+  <h2>إيه اللي جوه</h2>
+  <div class="grid">
+    <div>القرآن الكريم<span>١١٤ سورة · قراء متعددون</span></div>
+    <div>مواقيت الصلاة<span>الأذان والإقامة</span></div>
+    <div>اتجاه القبلة<span>بوصلة حسب موقعك</span></div>
+    <div>الأذكار<span>حصن المسلم كامل</span></div>
+    <div>الحديث والمكتبة<span>البخاري ومسلم وكتب وعلوم</span></div>
+    <div>العلوم الشرعية<span>تفسير وفقه وأحكام وتجويد</span></div>
+    <div>أركان الإسلام والإيمان<span>شرح مفصّل</span></div>
+    <div>الصلاة على النبي والسبحة<span>عدّاد وتذكير يومي</span></div>
+    <div>وردي اليومي ومتتبع العبادات<span>متابعة الختمة والصلوات والصيام</span></div>
+    <div>قصص الأنبياء والسيرة<span>والغزوات والصحابة والشجرة</span></div>
+    <div>الحج والعمرة<span>المناسك خطوة بخطوة</span></div>
+    <div>رمضان والتقويم الهجري<span>إمساكية وعدّاد السحور والإفطار</span></div>
+    <div>أقرب مسجد<span>من خريطة OpenStreetMap</span></div>
+    <div>الرقية والأدعية وأسماء الله<span>من الكتاب والسنة</span></div>
+    <div>حاسبة الزكاة والمواريث<span>حسابات جاهزة</span></div>
+    <div>أسئلة دينية وبحث شامل<span>في كل المحتوى</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>التحديثات</h2>
+  <div class="card">
+    التحديث بينزل على نفس الصفحة دي: نفس اللينك بالظبط، وملف أحدث مكان القديم. مش محتاج تدوّر على مكان تاني، واللينك مش بيتغير مع النسخ.
+  </div>
+</section>
+
+<section class="contact">
+  <h2 style="justify-content:center">كلمني</h2>
+  <div class="card">
+    عندك ملاحظة، أو لقيت خطأ في نص ديني؟ ابعتلي على واتساب.
+    <br>
+    <a class="wa" href="https://wa.me/201127275912">واتساب</a>
+  </div>
+</section>
+
+<footer>
+  <div>الصفحة دي مستضافة مجانًا على GitHub Pages — اللينك ثابت وما بيتغيرش.</div>
+  <details>
+    <summary>تفاصيل الملف</summary>
+    <div>
+      الحجم: 16,836,764 بايت (١٦ ميجا)<br>
+      اسم الحزمة: <code>com.mahmoudsherif.muslim</code><br>
+      الإصدار: 2.2 (بناء 88)<br>
+      SHA-256: <code>ea39f4e676ab86f56c15be3244103c6b32f44dfd4e1f956392e7adeb120dcd80</code>
+    </div>
+  </details>
+</footer>
+
+</div>
+</body>
+</html>
