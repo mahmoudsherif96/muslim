@@ -23,6 +23,8 @@ TEXT = [
 ]
 
 AUDIO_OTHER = [
+ {"name": "أذكار الصباح والمساء والاستيقاظ، والصلاة على النبي", "src": "تسجيل صوتي — قراءة حمد الدريهم (archive.org: 20230814_20230814_1138)", "lic": "مصدر غير موثق للترخيص",
+  "url": "https://archive.org/details/20230814_20230814_1138"},
  {"name": "تلاوة الرقية (المنشاوي المرتل)", "src": "everyayah.com — Minshawy Murattal 128kbps", "lic": "مصدر غير موثق للترخيص",
   "url": "https://everyayah.com/data/Minshawy_Murattal_128kbps/"},
  {"name": "تلاوات القرآن المحفوظة في التطبيق", "src": "ملفات opus محفوظة داخل التطبيق", "lic": "مصدر غير موثق للترخيص",
