@@ -531,16 +531,21 @@ App.screens.adhkarCat = function (v, p) {
       else App._adhkarSet = sk;
     }
     try { if (bn && App._adhkarSet) bn.style.backgroundImage = 'url("' + App.bgAbs(App.bgOf('adhkar', App._adhkarSet)) + '")'; } catch (e2) {}
+    /* زرارَي الصباح/المساء بره شرط الصوت — التبديل لازم يشتغل دايمًا */
+    var swBar = null;
+    if (p.i === 28) {
+      swBar = App.el('div', 'row');
+      swBar.style.margin = '0 2px 10px';
+      var bM0 = App.el('button', 'btn sm ' + (App._adhkarSet === 'sabah' ? 'solid' : 'ghost'), 'الصباح');
+      var bE0 = App.el('button', 'btn sm ' + (App._adhkarSet === 'masaa' ? 'solid' : 'ghost'), 'المساء');
+      bM0.onclick = function () { App.go('adhkarCat', { i: 28, set: 'sabah' }, true); };
+      bE0.onclick = function () { App.go('adhkarCat', { i: 28, set: 'masaa' }, true); };
+      swBar.appendChild(bM0); swBar.appendChild(bE0);
+      v.appendChild(swBar);
+    }
     if (App._adhkarSet && App.adhkarHasAudio(App._adhkarSet)) {
       var bar = App.el('div', 'row');
       bar.style.margin = '0 2px 12px';
-      if (p.i === 28) {
-        var bM = App.el('button', 'btn sm ' + (App._adhkarSet === 'sabah' ? 'solid' : 'ghost'), 'الصباح');
-        var bE = App.el('button', 'btn sm ' + (App._adhkarSet === 'masaa' ? 'solid' : 'ghost'), 'المساء');
-        bM.onclick = function () { App.go('adhkarCat', { i: 28, set: 'sabah' }, true); };
-        bE.onclick = function () { App.go('adhkarCat', { i: 28, set: 'masaa' }, true); };
-        bar.appendChild(bM); bar.appendChild(bE);
-      }
       var bAll = App.el('button', 'btn sm solid', '▶ شغّل المجموعة');
       bAll.onclick = function () {
         var m = App.packMapFor(App._adhkarSet) || [];
@@ -556,6 +561,10 @@ App.screens.adhkarCat = function (v, p) {
       };
       bar.appendChild(bAll);
       v.appendChild(bar);
+    } else if (App._adhkarSet) {
+      var noA = App.el('div', 'muted', 'الصوت مش متوفر لـ«' + (App.ADHKAR_SETS[App._adhkarSet] || {}).label + '» لسه — النص كامل تحت');
+      noA.style.cssText = 'font-size:var(--fs-xs);margin:0 2px 12px;line-height:1.8';
+      v.appendChild(noA);
     }
     for (var i = 0; i < c.items.length; i++) {
       (function (txt, i) {
@@ -668,7 +677,7 @@ App.screens.adhan = function (v) {
     for (var i = 0; i < keys.length; i++) {
       (function (k) {
         var cur = per[k] || '';
-        var sub = cur ? nameOf(cur) : 'زي الافتراضي — ' + nameOf(ap.sound);
+        var sub = cur ? nameOf(cur) : String(nameOf(ap.sound)).split('—').pop().trim();
         perList.appendChild(App.itemRow(App.NAMES[k], sub, function () {
           App.adhanPicker('صوت أذان ' + App.NAMES[k], cur || ap.sound, function (f) {
             var p2 = App.adhanPref();
@@ -681,12 +690,14 @@ App.screens.adhan = function (v) {
       })(keys[i]);
     }
 
-    v.appendChild(App.el('div', 'section-title', 'كل الأصوات'));
+    v.appendChild(App.el('div', 'section-title', 'الأصوات'));
     var list = App.el('div', App.listClass());
     v.appendChild(list);
     for (var i2 = 0; i2 < data.adhan.length; i2++) {
       (function (a, i2) {
-        var row = App.itemRow(a.name, a.note || ('مدة ' + a.dur), function () {
+        var shortName = String(a.name).replace(/^[^—]{2,14}—\s*/, '');
+        if (shortName.length > 22) shortName = shortName.replace(/\s*\([^)]*\)\s*$/, '');
+        var row = App.itemRow(shortName, a.note || ('مدة ' + a.dur), function () {
           var it3 = App.packById(a.id) || null;
           if (it3) { App.packPlay(it3, a.name); return; }
           if (App.packStream({ file: 'adhan/' + a.file })) {

@@ -52,7 +52,14 @@ App.screens.mosque = function (v) {
     listWrap.appendChild(box);
     try {
       var map = L.map(md, { zoomControl: true, attributionControl: true }).setView([la, lo], 14);
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' }).addTo(map);
+      try { map.attributionControl.setPrefix(''); } catch (e) {}
+      var errs = 0;
+      var tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' });
+      tiles.on('tileerror', function () {
+        errs++;
+        if (errs >= 3) { box.style.display = 'none'; }
+      });
+      tiles.addTo(map);
       L.circleMarker([la, lo], { radius: 7, color: '#2f9e7a', fillColor: '#2f9e7a', fillOpacity: 0.9 }).addTo(map).bindPopup('موقعك');
       var pts = [[la, lo]];
       for (var i = 0; i < rows.length; i++) {

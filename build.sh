@@ -15,6 +15,9 @@ sed 's/^/    - /' build/assets_excluded.txt
 VC=$(grep -o 'android:versionCode="[0-9]*"' AndroidManifest.xml | head -1 | grep -o '[0-9]*')
 sed -i "s/App.BUILD = [0-9]*;/App.BUILD = $VC;/" build/assets_stage/js/core.js
 echo "  App.BUILD = $VC"
+VN=$(grep -o 'android:versionName="[^"]*"' AndroidManifest.xml | head -1 | sed 's/.*="//;s/"$//')
+sed -i "s/App.VERSION = '[^']*';/App.VERSION = '$VN';/" build/assets_stage/js/core.js
+echo "  App.VERSION = $VN"
 
 echo "[1/6] aapt2 compile"
 $BT/aapt2 compile --dir res -o build/res.zip >/dev/null

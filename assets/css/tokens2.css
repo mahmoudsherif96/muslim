@@ -153,3 +153,19 @@ body .icon-btn,body .item .num,body .badge,body .grid .tile{border-radius:var(--
 body .hero,body .cover{border-radius:var(--r-28)!important;}
 body .cv-img{border-radius:6px!important;}
 body .badge,body .chip,body .pill{border-radius:var(--r-pill)!important;}
+
+/* خريطة المساجد في الوضع الليلي: بلاطات OSM فاتحة — نقلبها عشان ما تبقاش مستطيل أبيض */
+body:not(.light) .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9)}
+body:not(.light) .leaflet-container{background:#1d2a27}
+
+/* تباين النص الثانوي في الوضع النهاري — كان 2.5–3.0:1 والحد 4.5 */
+body.light .muted,body.light .item .s,body.light .tile .ts,body.light #tb-sub,
+body.light .src,body.light .ms-foot,body.light .hero-hsrc,body.light .empty{color:#55605D !important;}
+body.light .tab:not(.active){color:#5A6663 !important;}
+body.light .tab:not(.active) span{color:inherit !important;}
+body:not(.light) .src,body:not(.light) .ms-foot,body:not(.light) .hero-hsrc,body:not(.light) .item .s,body:not(.light) .tile .ts,body:not(.light) #tb-sub,
+body:not(.light) .tab:not(.active){color:#A9B9B4 !important;}
+body:not(.light) .tab:not(.active) span{color:inherit !important;}
+
+/* عناوين الأقسام في الفاتح: تباين ٤٫٧٢:١ */
+body.light .section-title{color:#66706E !important;}

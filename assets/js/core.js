@@ -96,7 +96,7 @@ App.esc = function (s) {
 App.txt = function (s) { return App.esc(s).replace(/\u2028/g, '<br>'); };
 App.ar = function (n) { return String(n); };
 
-App.VERSION = '2.2';
+App.VERSION = '0.0'; /* يُستبدل وقت البناء من versionName في المانيفست — متكتبهاش بإيدك */
 /* لينك التطبيق — مكانه هنا وبس. يتغيّر هنا لما اللينك النهائي ييجي من APKPure. */
 App.SHARE_URL = '';
 App.shareApp = function () {

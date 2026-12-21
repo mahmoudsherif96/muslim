@@ -231,14 +231,13 @@ App.screens.reciters = function (v, p) {
       for (var i = 0; i < rd.reciters.length; i++) {
         (function (r, idx) {
           var cnt = App.countSurahs(r);
-          var state = cnt >= 114 ? 'محمّل' : (cnt > 0 ? 'محمّل ' + App.num(String(cnt)) + '/١١٤' : 'حمّل');
+          var state = cnt >= 114 ? 'محمّل' : (cnt > 0 ? 'محمّل ' + App.num(String(cnt)) + '/١١٤' : 'مش محمّل');
           var row = App.el('div', 'item');
           row.innerHTML = '<div class="num">' + App.IC.quran + '</div>' +
             '<div class="grow"><div class="t ellipsis">' + App.esc(r.name) + '</div>' +
-            '<div class="s ellipsis">' + App.esc(r.rewaya) + ' · حوالي ' + App.num(String(r.mb)) + ' م.ب كامل</div></div>' +
+            '<div class="s ellipsis">' + App.esc(r.rewaya) + '</div></div>' +
             '<button class="badge ok" data-play="1" style="border:0;background:rgba(96,180,140,.18)">▶ بثّ</button>' +
-            '<button class="badge" data-open="1" style="margin-inline-start:6px">تحميل</button>' +
-            '<div class="badge' + (cnt > 0 ? ' ok' : '') + '" style="margin-inline-start:6px">' + state + '</div>';
+            '<button class="badge" data-open="1" style="margin-inline-start:6px">تحميل</button>';
           var btn = row.querySelector('[data-play]');
           btn.onclick = function (ev) {
             if (ev && ev.stopPropagation) ev.stopPropagation();

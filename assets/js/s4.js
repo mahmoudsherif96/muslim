@@ -1,5 +1,20 @@
 /* ===== مسلم — screens part 4: ruqyah, duas, asma, calendar, zakat, wird, search, settings ===== */
 /* صوت الرقية من ملفات القرآن الموجودة جوه التطبيق — مفيش أي ملف صوت جديد */
+/* يعزل كل مقطع لاتيني/عربي في bdi عشان الأقواس والنقط تطلع في مكانها */
+function bidiRuns(str) {
+  /* بيلفّ كل مقطع لاتيني في span معزول LTR، وبس. العربي والأقواس والمسافات بتفضل في سياق RTL */
+  var esc = App.esc(String(str)), out = '', run = '', inLat = false, i, ch;
+  function flush() { if (run) { out += inLat ? '<span dir="ltr" style="unicode-bidi:isolate">' + run + '</span>' : run; run = ''; } }
+  for (i = 0; i < esc.length; i++) {
+    ch = esc.charAt(i);
+    var lat = /[A-Za-z0-9@._:\/%-]/.test(ch);
+    if (lat !== inLat) { flush(); inLat = lat; }
+    run += ch;
+  }
+  flush();
+  return out;
+}
+
 App.ruqyahAudio = function (it) {
   var src = String((it && it.src) || ''), t = String((it && it.t) || '');
   if (src.indexOf('الفاتحة') >= 0) return ['audio/quran/001.opus'];
@@ -527,12 +542,13 @@ App.screens.licenses = function (v) {
         h.style.cssText = 'font-weight:600;font-size:var(--fs-s)';
         h.textContent = it.name;
         c.appendChild(h);
-        var l1 = App.el('div', 'muted', it.src || '');
-        l1.style.cssText = 'font-size:var(--fs-xs);margin-top:4px;line-height:1.8';
+        var l1 = App.el('div', 'muted');
+        l1.style.cssText = 'font-size:var(--fs-xs);margin-top:4px;line-height:1.8;unicode-bidi:isolate;direction:rtl;text-align:right';
+        l1.innerHTML = bidiRuns(it.src || '');
         c.appendChild(l1);
         var l2 = App.el('div', '');
-        l2.style.cssText = 'font-size:var(--fs-xs);margin-top:4px;color:var(--gold2)';
-        l2.textContent = 'الترخيص: ' + (it.lic || 'مصدر غير موثق');
+        l2.style.cssText = 'font-size:var(--fs-xs);margin-top:4px;color:var(--gold2);unicode-bidi:isolate;direction:rtl;text-align:right';
+        l2.innerHTML = 'الترخيص: ' + bidiRuns(it.lic || 'مصدر غير موثق');
         c.appendChild(l2);
         if (it.url) {
           var l3 = App.el('div', 'muted');
