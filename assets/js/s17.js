@@ -266,43 +266,7 @@ App.screens.sahabi = function (v, p) {
   });
 };
 
-App.screens.miracles = function (v) {
-  App.title('المعجزات', 'من كتب الحديث — بالنص والرقم');
-  App.load('data/miracles.json', function (d) {
-    var l = App.el('div', App.listClass());
-    v.appendChild(l);
-    for (var i = 0; i < d.items.length; i++) {
-      (function (m, idx) {
-        l.appendChild(App.itemRow(m.title, m.book + ' · حديث ' + App.num(String(m.no)), function () {
-          App.go('miracle', { i: idx });
-        }, { icon: App.IC.star }));
-      })(d.items[i], i);
-    }
-    v.appendChild(App.srcNote(d.src + ' — النصوص منقولة حرفيًا من الكتب الموجودة في التطبيق، ورقم الحديث مذكور مع كل واحد.'));
-  });
-};
-
-App.screens.miracle = function (v, p) {
-  App.load('data/miracles.json', function (d) {
-    var i = (p && typeof p.i === 'number') ? p.i : 0;
-    var m = d.items[i] || d.items[0];
-    App.title(m.title, m.book);
-    var card = App.el('div', 'card');
-    card.innerHTML = '<p style="font-family:var(--quran);font-size:var(--fs-m);line-height:2.05;margin:0">' + App.esc(m.text) + '</p>';
-    v.appendChild(card);
-    v.appendChild(App.srcNote(m.book + ' — ' + m.author + ' — ' + m.ch + ' — حديث ' + App.num(String(m.no)) + '. النص منقول كما هو من غير إعادة صياغة.'));
-    var row = App.el('div', 'row');
-    row.style.marginTop = '10px';
-    var bNext = App.el('button', 'btn sm ghost', 'اللي بعدها ›');
-    var bPrev = App.el('button', 'btn sm ghost', '‹ اللي قبلها');
-    if (i <= 0) bPrev.disabled = true;
-    if (i >= d.items.length - 1) bNext.disabled = true;
-    bPrev.onclick = function () { if (i > 0) App.go('miracle', { i: i - 1 }, true); };
-    bNext.onclick = function () { if (i < d.items.length - 1) App.go('miracle', { i: i + 1 }, true); };
-    row.appendChild(bNext); row.appendChild(bPrev);
-    v.appendChild(row);
-  });
-};
+/* المعجزات: بقت في js/miracles.js — آية وشرح ومصدر */
 
 App.screens.ghazwa = function (v, p) {
   App.load('data/ghazawat.json', function (d) {
