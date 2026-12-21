@@ -28,11 +28,13 @@ App.packBase = function () {
 };
 /* الملفات المضمّنة في التطبيق بتتقرأ من الأصول مباشرة — مش محتاجة تنزيل ولا نت */
 App.packLocal = function (item) {
-  if (item && item.local) return item.file;
+  if (!item) return '';
+  if (item.local || item.bundled) return item.file;
   return 'media/' + item.sub + '/' + item.fname;
 };
 App.packHas = function (item) {
-  if (item && item.local) return true;
+  if (!item) return false;
+  if (item.local || item.bundled) return true;
   try { return !!(window.Android && Android.hasFile && Android.hasFile(item.sub + '/' + item.fname)); } catch (e) { return false; }
 };
 App.packStream = function (item) {
