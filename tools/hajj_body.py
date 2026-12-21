@@ -12,13 +12,26 @@ PAGES = {
                name='إسلام ويب — صفة العمرة (مقال 136272)',
                url='https://www.islamweb.net/ar/article/136272/صفة-العمرة'),
 }
-TXT = {k: re.sub(r'\s+', ' ', open(v['path'], encoding='utf-8').read()) for k, v in PAGES.items()}
+def _clean(raw):
+    raw = re.sub(r'!\[[^\]]*\]\([^)]*\)', ' ', raw)
+    raw = re.sub(r'\b\d{4,}\b', ' ', raw)
+    if 'الكاتب:' in raw:
+        raw = raw[raw.index('الكاتب:') + len('الكاتب:'):]
+        raw = re.sub(r'^\s*إسلام ويب\s*', '', raw)
+    return re.sub(r'\s+', ' ', raw)
+TXT = {k: _clean(open(v['path'], encoding='utf-8').read()) for k, v in PAGES.items()}
+
+def clause_starts(t):
+    st = [0]
+    for m in re.finditer(r'(?<=[.،؟!])\s+', t):
+        st.append(m.end())
+    return st
 
 # منسك -> (المفتاح, نص المرساة الحرفي)
 ANCHOR = {
  'hajj': {
   1:  ('hajj', 'أحرم الحاج "المتمتع" من مكانه الذي هو نازل فيه'),
-  2:  ('hajj', 'لبيك اللهم لبيك..إلخ'),
+  2:  ('hajj', 'بالحج قائلاً'),
   3:  ('umrah', 'ثم يتقدم نحو الحجر الأسود ليبتدئ طوافه منه'),
   4:  ('umrah', 'فإذا دنا من الصفا قرأ قوله تعالى'),
   5:  ('hajj', 'ثم يخرج إلى منى فيصلى بها الظهر والعصر'),
@@ -43,35 +56,58 @@ ANCHOR = {
 MAXC = 900
 TITLE = {('hajj', 1): 'الإحرام', ('umrah', 1): 'الإحرام'}
 
-def excerpt(key, anchor):
-    t = TXT[key]
-    i = t.find(anchor)
-    if i < 0:
-        return None
-    # ابدأ من بداية الجملة اللي فيها المرساة (أو من ٢٠٠ حرف قبلها)
-    start = max(0, i - 200)
-    for sep in ['۔', '.', '!', '؟']:
-        j = t.rfind(sep, 0, i)
-        if j > start: start = j + 1
-    while start < len(t) and t[start] == ' ': start += 1
-    # كمّل لحد حد أقصى عند نهاية جملة
-    end = min(len(t), start + MAXC)
-    k = t.rfind('.', start, end)
-    if k > start + 150: end = k + 1
-    return t[start:end].strip()
+def segments(tab):
+    """يرجّع {n: نص} — كل منسك من مرساته لحد مرساة المنسك اللي بعده في نفس الصفحة."""
+    t = TXT['hajj'] if tab == 'hajj' else None
+    out = {}
+    for key in ('hajj', 'umrah'):
+        steps = [(n, ANCHOR[tab][n][1]) for n in ANCHOR[tab] if ANCHOR[tab][n][0] == key]
+        pos = []
+        for n, anc in steps:
+            if anc.startswith('re:'):
+                m = re.search(anc[3:], TXT[key]); i = m.start() if m else -1
+            else:
+                i = TXT[key].find(anc)
+            if i < 0:
+                print('ANCHOR-MISS', tab, n); continue
+            pos.append((i, n))
+        pos.sort()
+        cs = clause_starts(TXT[key])
+        def clause_of(i):
+            k = 0
+            for j, c in enumerate(cs):
+                if c <= i: k = j
+                else: break
+            return k
+        for idx, (i, n) in enumerate(pos):
+            k = clause_of(i)
+            endk = clause_of(pos[idx + 1][0]) if idx + 1 < len(pos) else len(cs)
+            start = cs[k]
+            end = cs[endk] if endk < len(cs) else len(TXT[key])
+            txt = TXT[key][start:end].strip()
+            if len(txt) > 1400:
+                cut = cs[clause_of(start + 1400)]
+                txt = TXT[key][start:cut].strip()
+            out[n] = (key, txt)
+    return out
 
 def main():
     f = os.path.join(ROOT, 'assets/data/hajj.json.br')
     d = json.loads(brotli.decompress(open(f, 'rb').read()))
     bad = 0
+    SEG = segments('hajj')
+    SEGU = segments('umrah')
     for tab in ('hajj', 'umrah'):
+        SEGT = SEG if tab == 'hajj' else SEGU
         for st in d[tab]:
             n = st['n']
             a = ANCHOR[tab].get(n)
             if not a:
                 print('NO-ANCHOR', tab, n, st['title']); bad += 1; continue
-            key, anc = a
-            ex = excerpt(key, anc)
+            seg = SEGT.get(n)
+            if not seg:
+                print('NO-SEG', tab, n, st['title']); bad += 1; continue
+            key, ex = seg
             if not ex or ex not in TXT[key]:
                 print('MISS', tab, n, st['title']); bad += 1; continue
             st['body'] = [{'text': ex, 'src': {'name': PAGES[key]['name'], 'url': PAGES[key]['url']}}]
