@@ -356,6 +356,7 @@ App.screens.settings = function (v) {
   var list = App.el('div', App.listClass());
   v.appendChild(App.el('div', 'section-title', 'المظهر'));
   v.appendChild(list);
+  list.appendChild(App.itemRow('المصادر والتراخيص', 'كل نص وصوت ومصدره', function () { App.go('licenses'); }, { icon: App.IC.book }));
   list.appendChild(App.itemRow('الوضع الليلي', s.mode === 'dark' ? 'مفعّل' : 'متوقف', function () {
     s.mode = s.mode === 'dark' ? 'light' : 'dark';
     App.saveSettings(); App.applyTheme(); App.render();
@@ -509,6 +510,41 @@ App.THEMES = [
   ['manuscript', 'مخطوطة', '#EFE3C8', '#8A6229'],
   ['emerald-night', 'ليل أخضر', 'var(--g-950)', '#D8B25A']
 ];
+
+
+App.screens.licenses = function (v) {
+  App.title('المصادر والتراخيص', 'من أين جاء كل شيء');
+  App.load('data/licenses.json', function (d) {
+    var note = App.el('div', 'card');
+    note.innerHTML = '<div style="line-height:1.9;font-size:var(--fs-s)">' + App.esc(d.note || '') + '</div>';
+    v.appendChild(note);
+    (d.sections || []).forEach(function (sec) {
+      v.appendChild(App.el('div', 'section-title', sec.t));
+      (sec.items || []).forEach(function (it) {
+        var c = App.el('div', 'card');
+        c.style.marginBottom = '8px';
+        var h = App.el('div', '');
+        h.style.cssText = 'font-weight:600;font-size:var(--fs-s)';
+        h.textContent = it.name;
+        c.appendChild(h);
+        var l1 = App.el('div', 'muted', it.src || '');
+        l1.style.cssText = 'font-size:var(--fs-xs);margin-top:4px;line-height:1.8';
+        c.appendChild(l1);
+        var l2 = App.el('div', '');
+        l2.style.cssText = 'font-size:var(--fs-xs);margin-top:4px;color:var(--gold2)';
+        l2.textContent = 'الترخيص: ' + (it.lic || 'مصدر غير موثق');
+        c.appendChild(l2);
+        if (it.url) {
+          var l3 = App.el('div', 'muted');
+          l3.style.cssText = 'font-size:10px;margin-top:3px;direction:ltr;text-align:left;unicode-bidi:plaintext;opacity:.75;word-break:break-word';
+          l3.textContent = it.url;
+          c.appendChild(l3);
+        }
+        v.appendChild(c);
+      });
+    });
+  }, function () { v.innerHTML = ''; App.contentMissing(v, 'المصادر والتراخيص', 'data/licenses.json'); });
+};
 
 App.screens.themes = function (v) {
   App.title('الوضع', App.settings().mode === 'dark' ? 'ليلي' : 'نهاري');
