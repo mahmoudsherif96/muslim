@@ -133,6 +133,20 @@ function mkCanvas(d, rootIds, vh) {
   var inner = App.el('div');
   inner.style.cssText = 'position:relative;direction:ltr';
   box.appendChild(inner);
+  var wrap = App.el('div');
+  wrap.style.cssText = 'position:relative';
+  wrap.appendChild(box);
+  var edge = App.el('div');
+  edge.style.cssText = 'position:absolute;top:0;bottom:0;right:0;width:38px;pointer-events:none;' +
+    'display:flex;align-items:center;justify-content:flex-end;padding-left:6px;transition:opacity .15s;' +
+    'background:linear-gradient(to left,var(--card),rgba(0,0,0,0));border-radius:0 var(--r-m) var(--r-m) 0';
+  edge.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" style="opacity:.55"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  wrap.appendChild(edge);
+  function updEdge() {
+    var more = box.scrollLeft + box.clientWidth < box.scrollWidth - 6;
+    edge.style.opacity = more ? '1' : '0';
+  }
+  box.addEventListener('scroll', updEdge);
 
   function nodeSVG(n) {
     var w = G.nodeW(n), x = n._mx, y = n._y;
@@ -239,12 +253,42 @@ function mkCanvas(d, rootIds, vh) {
   if (window.requestAnimationFrame) requestAnimationFrame(toLeft);
   setTimeout(toLeft, 300);
   /* للتصوير الآلي بس: ?ty=1200 يحدد موضع التمرير الرأسي */
+  setTimeout(updEdge, 120);
+  setTimeout(updEdge, 500);
+  if (/[?&]fit=1/.test(location.search)) setTimeout(function () { fit(); updEdge(); }, 150);
   var mty = /[?&]ty=(\d+)/.exec(location.search);
   if (mty) setTimeout(function () { box.scrollTop = +mty[1]; }, 120);
+  function fit() { scale = Math.max(0.25, Math.min(1, (box.clientWidth - 6) / G.TW)); draw(); box.scrollLeft = 0; updEdge(); }
+  function setScale(v, ax, ay) {
+    v = Math.max(0.25, Math.min(2.2, v));
+    var cx = (box.scrollLeft + (ax === undefined ? box.clientWidth / 2 : ax)) / scale;
+    var cy = (box.scrollTop + (ay === undefined ? box.clientHeight / 2 : ay)) / scale;
+    scale = v; draw();
+    box.scrollLeft = Math.max(0, cx * scale - (ax === undefined ? box.clientWidth / 2 : ax));
+    box.scrollTop = Math.max(0, cy * scale - (ay === undefined ? box.clientHeight / 2 : ay));
+    updEdge();
+  }
+  /* زوم بإصبعين على الموبايل */
+  var pt = null, tmr = 0;
+  box.addEventListener('touchstart', function (e) {
+    if (e.touches.length === 2) {
+      var dx = e.touches[0].clientX - e.touches[1].clientX, dy = e.touches[0].clientY - e.touches[1].clientY;
+      pt = { d: Math.sqrt(dx * dx + dy * dy), s: scale };
+    }
+  }, { passive: true });
+  box.addEventListener('touchmove', function (e) {
+    if (!pt || e.touches.length !== 2) return;
+    var dx = e.touches[0].clientX - e.touches[1].clientX, dy = e.touches[0].clientY - e.touches[1].clientY;
+    var d = Math.sqrt(dx * dx + dy * dy);
+    if (Date.now() - tmr < 110) return;
+    tmr = Date.now();
+    setScale(pt.s * (d / (pt.d || 1)));
+  }, { passive: true });
+  box.addEventListener('touchend', function () { pt = null; }, { passive: true });
   return {
-    box: box, G: G, center: center, root: function () { return rootIds ? rootIds[0] : null; },
+    box: box, wrap: wrap, G: G, fit: fit, setScale: setScale, center: center, root: function () { return rootIds ? rootIds[0] : null; },
     zoom: function (d2) { scale = Math.max(0.3, Math.min(2.2, scale + d2)); draw(); },
-    fit: function () { scale = Math.max(0.25, Math.min(1, (box.clientWidth - 6) / G.TW)); draw(); }
+    fit: fit
   };
 }
 
@@ -258,8 +302,9 @@ App.screens.tree = function (v) {
     var bFit = App.el('button', 'btn sm ghost', 'ملاءمة العرض');
     var bEnd = App.el('button', 'btn sm ghost', 'محمد ﷺ');
     var bAdam = App.el('button', 'btn sm ghost', 'آدم');
+    var b100 = App.el('button', 'btn sm ghost', '١٠٠٪');
     bar.appendChild(bIn); bar.appendChild(bOut); bar.appendChild(bFit);
-    bar.appendChild(bEnd); bar.appendChild(bAdam);
+    bar.appendChild(bEnd); bar.appendChild(bAdam); bar.appendChild(b100);
     v.appendChild(bar);
 
     var lg = App.el('div', 'row');
@@ -271,11 +316,12 @@ App.screens.tree = function (v) {
     v.appendChild(lg);
 
     var main = mkCanvas(d, ['t1'], '66vh');
-    v.appendChild(main.box);
+    v.appendChild(main.wrap);
     bIn.onclick = function () { main.zoom(0.2); };
     bOut.onclick = function () { main.zoom(-0.2); };
     bFit.onclick = function () { main.fit(); };
     bAdam.onclick = function () { main.box.scrollTop = 0; main.box.scrollLeft = 0; };
+    b100.onclick = function () { main.setScale(1); };
     bEnd.onclick = function () { main.center('t50'); };
     setTimeout(function () { main.box.scrollLeft = 0; main.box.scrollTop = 0; }, 60);
 
@@ -286,7 +332,7 @@ App.screens.tree = function (v) {
 
     v.appendChild(App.el('div', 'section-title', 'بيت عمران وبيت زكريا'));
     var side = mkCanvas(d, ['imran_mr', 'barakhya'], '34vh');
-    v.appendChild(side.box);
+    v.appendChild(side.wrap);
     setTimeout(function () { side.box.scrollLeft = 0; }, 80);
 
     v.appendChild(App.el('div', 'section-title', 'أنبياء بدون نسب موصول'));
@@ -390,7 +436,7 @@ App.screens.treePerson = function (v, p) {
     rel('الأبناء', ch);
 
     if (n.pr && n.pi) {
-      var b = App.el('button', 'btn', 'افتح قصته كاملة');
+      var b = App.el('button', 'btn solid', 'افتح قصته كاملة');
       b.style.cssText = 'width:100%;margin:12px 0 4px';
       b.onclick = function () { App.go('prophet', { n: n.pi }); };
       v.appendChild(b);
