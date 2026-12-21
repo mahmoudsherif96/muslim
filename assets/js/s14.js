@@ -24,7 +24,7 @@ App.screens.quiz = function (v, p) {
           list.appendChild(App.itemRow(c.title, App.num(String(n)) + ' سؤالًا', function () {
             App.quizState = { cat: c.id, idx: 0, score: 0, answered: false, picked: -1 };
             App.render();
-          }, { icon: App.IC.star, img: App.coverURI ? App.coverURI(c.title, 'أسئلة', 'dua' + c.title) : null }));
+          }, { icon: App.IC.star, img: App.coverURI ? App.coverURI(c.title, '', 'dua' + c.title, 'book', 'thumb') : null }));
         })(cats[i]);
       }
       if (!cats.length) v.appendChild(App.el('div', 'empty', 'لا توجد أسئلة بعد'));

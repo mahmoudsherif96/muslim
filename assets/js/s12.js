@@ -42,7 +42,7 @@ App.screens.hajj = function (v, p) {
       v.appendChild(list);
       steps.forEach(function (st) {
         list.appendChild(App.itemRow(st.title, '', function () { App.go('hajjStep', { tab: tab, n: st.n }); },
-          { img: App.coverURI ? App.coverURI(st.title, 'منسك ' + st.n, 'hajj' + st.n) : null, badge: st.hukm || '' }));
+          { img: App.coverURI ? App.coverURI(st.title, '', 'hajj' + st.n, 'hajj', 'thumb') : null, badge: st.hukm || '' }));
       });
       if (!steps.length) v.appendChild(App.el('div', 'empty', 'لا يوجد محتوى بعد'));
     }

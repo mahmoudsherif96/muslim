@@ -433,7 +433,6 @@ App.screens.more = function (v) {
     s.mode = s.mode === 'dark' ? 'light' : 'dark';
     App.saveSettings(); App.applyTheme(); App.render();
   }, tog(App.IC.moon, s.mode === 'dark')));
-  l1.appendChild(App.itemRow('الثيم', App.num(String(App.THEMES.length)) + ' ثيمًا جاهزة', function () { App.go('themes'); }, { icon: App.IC.palette }));
   var fonts = ['صغير', 'عادي', 'كبير', 'كبير جدًا'];
   l1.appendChild(App.itemRow('حجم خط القرآن', fonts[s.font - 1] || fonts[1], function () {
     s.font = s.font >= 4 ? 1 : s.font + 1;

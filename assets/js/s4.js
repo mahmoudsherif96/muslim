@@ -360,7 +360,6 @@ App.screens.settings = function (v) {
     s.mode = s.mode === 'dark' ? 'light' : 'dark';
     App.saveSettings(); App.applyTheme(); App.render();
   }, { icon: App.IC.moon, badge: s.mode === 'dark' ? 'مفعّل' : 'متوقف', badgeOk: s.mode === 'dark' }));
-  list.appendChild(App.itemRow('الثيمات', App.num(String(App.THEMES.length)) + ' ثيمًا جاهزة', function () { App.go('themes'); }, { icon: App.IC.star }));
 
   var fonts = ['صغير', 'عادي', 'كبير', 'كبير جدًا'];
   list.appendChild(App.itemRow('حجم خط القرآن', fonts[s.font - 1], function () {
@@ -512,32 +511,17 @@ App.THEMES = [
 ];
 
 App.screens.themes = function (v) {
-  App.title('الثيمات', App.num(String(App.THEMES.length)) + ' ثيمًا');
+  App.title('الوضع', App.settings().mode === 'dark' ? 'ليلي' : 'نهاري');
   var s = App.settings();
-  var wrap = App.el('div', 'swatches');
-  v.appendChild(wrap);
-  for (var i = 0; i < App.THEMES.length; i++) {
-    (function (th) {
-      var d = App.el('div', 'sw' + (s.theme === th[0] ? ' on' : ''));
-      d.innerHTML = '<div class="dot" style="background:' + th[2] + ';border:2px solid ' + th[3] + '"></div>' +
-        '<div class="nm">' + th[1] + '</div>';
-      d.onclick = function () {
-        s.theme = th[0];
-        s.mode = (['ivory', 'mint', 'sky', 'blush', 'stone', 'manuscript'].indexOf(th[0]) >= 0) ? 'light' : 'dark';
-        App.saveSettings(); App.applyTheme(); App.render();
-      };
-      wrap.appendChild(d);
-    })(App.THEMES[i]);
-  }
   var row = App.el('div', 'row');
-  row.style.marginTop = '16px';
+  row.style.marginTop = '10px';
   var b1 = App.el('button', 'btn sm ' + (s.mode === 'dark' ? 'solid' : 'ghost'), 'وضع ليلي');
   var b2 = App.el('button', 'btn sm ' + (s.mode === 'light' ? 'solid' : 'ghost'), 'وضع نهاري');
   row.appendChild(b1); row.appendChild(b2);
   v.appendChild(row);
   b1.onclick = function () { s.mode = 'dark'; App.saveSettings(); App.applyTheme(); App.render(); };
   b2.onclick = function () { s.mode = 'light'; App.saveSettings(); App.applyTheme(); App.render(); };
-  v.appendChild(App.srcNote('اختيار الثيم والوضع يُحفظ على جهازك.'));
+  v.appendChild(App.srcNote('التطبيق له شكل واحد بوضعين: نهاري وليلي. الاختيار يُحفظ على جهازك.'));
 };
 
 /* ---------------- widget + alarms bridge ---------------- */
