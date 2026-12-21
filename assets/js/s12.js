@@ -64,43 +64,27 @@ App.screens.hajjStep = function (v, p) {
     for (var i = 0; i < arr.length; i++) if (String(arr[i].n) === String(p.n)) st = arr[i];
     if (!st) { v.appendChild(App.el('div', 'empty', 'الخطوة غير موجودة')); return; }
     App.title(st.title, st.hukm || '');
-    var c = App.el('div', 'card');
-    var body = App.el('div', '');
-    body.style.cssText = 'line-height:2;font-size:var(--fs-m)';
-    App.inlineQuran(body, st.body || '');
-    c.appendChild(body);
-    v.appendChild(c);
-    if (st.dua && st.dua.text) {
-      var dc = App.el('div', 'card');
-      dc.innerHTML = '<div class="muted" style="font-size:var(--fs-xs)">الدعاء</div>';
-      var dt = App.el('div', '');
-      dt.style.cssText = 'margin-top:6px;font-family:var(--quran);font-size:var(--fs-l);line-height:2.1';
-      dt.textContent = st.dua.text;
-      dc.appendChild(dt);
-      if (st.dua.ref) { var r = App.el('div', 'muted'); r.style.fontSize = '11.5px'; r.textContent = st.dua.ref; dc.appendChild(r); }
-      v.appendChild(dc);
-    }
-    if (st.src && st.src.text) {
-      var sc = App.el('div', 'card');
-      var sl = App.el('div', 'muted', 'نص المصدر');
-      sl.style.fontSize = 'var(--fs-xs)';
-      sc.appendChild(sl);
-      var sq = App.el('div', '');
-      sq.style.cssText = 'margin-top:6px;line-height:2;font-size:var(--fs-s)';
-      sq.textContent = '«' + st.src.text + '»';
-      sc.appendChild(sq);
-      var sn = App.el('div', 'muted');
-      sn.style.cssText = 'font-size:11.5px;margin-top:6px';
-      sn.textContent = st.src.name;
-      sc.appendChild(sn);
-      var su = App.el('div', 'muted');
-      su.style.cssText = 'font-size:10.5px;margin-top:2px;direction:ltr;text-align:left;unicode-bidi:plaintext;opacity:.8;word-break:break-word';
-      su.textContent = st.src.url;
-      sc.appendChild(su);
-      v.appendChild(sc);
-    }
+    var paras = st.body;
+    if (typeof paras === 'string') paras = [{ text: paras, src: st.source || null }];
+    (paras || []).forEach(function (pa) {
+      var c = App.el('div', 'card');
+      var body = App.el('div', '');
+      body.style.cssText = 'line-height:2;font-size:var(--fs-m)';
+      App.inlineQuran(body, pa.text || '');
+      c.appendChild(body);
+      if (pa.src && pa.src.url) {
+        var sn = App.el('div', 'muted');
+        sn.style.cssText = 'font-size:11.5px;margin-top:8px;padding-top:6px;border-top:1px solid var(--line,rgba(128,128,128,.18))';
+        sn.textContent = 'المصدر: ' + (pa.src.name || '');
+        c.appendChild(sn);
+        var su = App.el('div', 'muted');
+        su.style.cssText = 'font-size:10.5px;margin-top:2px;direction:ltr;text-align:left;unicode-bidi:plaintext;opacity:.75;word-break:break-word';
+        su.textContent = pa.src.url;
+        c.appendChild(su);
+      }
+      v.appendChild(c);
+    });
     App.ayatBlock(v, st.ayat || [], null);
-    v.appendChild(App.srcNote((st.source && st.source.name ? st.source.name : '') + (st.source && st.source.section ? ' — ' + st.source.section : '')));
   });
 };
 
