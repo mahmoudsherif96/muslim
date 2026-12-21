@@ -1,8 +1,8 @@
 /* ===== مسلم — المعجزات: آية بنصها + شرح من الجلالين + الحديث بكتابه وبابه ===== */
 (function () {
   App.screens.miracles = function (v) {
-    App.title('المعجزات', 'آيات وأحاديث بالنص والمصدر');
     App.load('data/miracles2.json', function (d) {
+      App.title('المعجزات', App.num(String((d.items || []).length)) + ' معجزة — آيات وأحاديث بالنص والمصدر');
       var l = App.el('div', App.listClass());
       v.appendChild(l);
       for (var i = 0; i < d.items.length; i++) {
@@ -42,7 +42,7 @@
             '<div class="muted" style="margin-top:6px;font-size:var(--fs-xs)">سورة ' + App.esc(a.sura) +
             ' — الآية ' + App.num(String(a.an)) + '</div>';
           if (a.tafsir) {
-            h += '<div class="section-title" style="margin:12px 2px 6px;font-size:var(--fs-13)">الشرح — تفسير الجلالين</div>' +
+            h += '<div style="margin:14px 2px 6px;font-size:var(--fs-18);font-weight:700;color:var(--text)">الشرح — تفسير الجلالين</div>' +
               '<div style="font-size:var(--fs-15);line-height:1.95">' + App.esc(a.tafsir) + '</div>';
           }
           c.innerHTML = h;
