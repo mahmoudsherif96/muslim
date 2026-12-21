@@ -8,6 +8,9 @@ PAGES = {
  'hajj': dict(path=os.path.join(ROOT,'tools/src/hajj_islamweb.txt'),
               name='إسلام ويب — صفة الحج (مقال 136278)',
               url='https://www.islamweb.net/ar/article/136278/صفة-الحج'),
+ 'miqat': dict(path=os.path.join(ROOT,'tools/src/miqat_islamweb.txt'),
+               name='إسلام ويب — المواقيت الزمانية والمكانية (مختارات الحج)',
+               url='https://islamweb.net/ar/hajj/moktarat/المواقيت-الزمانية-والمكانية'),
  'umrah': dict(path=os.path.join(ROOT,'tools/src/umrah_islamweb.txt'),
                name='إسلام ويب — صفة العمرة (مقال 136272)',
                url='https://www.islamweb.net/ar/article/136272/صفة-العمرة'),
@@ -122,8 +125,23 @@ def main():
                 print('STILL-STRING', tab, st['n'], st['title']); bad += 1; continue
             for para in body:
                 url = para['src']['url']
-                key = 'hajj' if '136278' in url else 'umrah'
+                key = [k for k, v in PAGES.items() if v['url'] == url][0]
                 assert para['text'] in TXT[key], (tab, st['n'], 'para not verbatim', para['text'][:60])
+    # منسك مستقل: مواقيت الإحرام
+    tm = TXT['miqat']
+    i0 = tm.find('فريضة الحج من أركان الإسلام')
+    if i0 < 0: print('MIQAT ANCHOR MISS'); bad += 1
+    else:
+        cs = clause_starts(tm)
+        end = len(tm)
+        if end - i0 > 1400:
+            end = next(c for c in cs if c > i0 + 1400)
+        seg = tm[i0:end].strip()
+        assert seg in tm
+        d['hajj'].insert(0, {'n': 1, 'title': 'مواقيت الإحرام', 'hukm': 'شرط',
+            'body': [{'text': seg, 'src': {'name': PAGES['miqat']['name'], 'url': PAGES['miqat']['url']}}]})
+        for i, st in enumerate(d['hajj']):
+            st['n'] = i + 1
     if bad: print('FAILED — not writing'); return
     print('paragraphs ok; steps', len(d['hajj']), len(d['umrah']), 'bad', bad)
     if '--write' in sys.argv:
