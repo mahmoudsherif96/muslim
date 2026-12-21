@@ -21,8 +21,8 @@ App.covers2 = (function () {
   };
 
   /* زخرفة الخلفية: شبكة نجوم ثمانية متداخلة */
-  function pattern(id, gold, ang) {
-    return '<defs><pattern id="' + id + '" width="48" height="48" patternUnits="userSpaceOnUse" patternTransform="rotate(' + (ang || 0) + ')">' +
+  function pattern(id, gold, ang, sc) {
+    return '<defs><pattern id="' + id + '" width="48" height="48" patternUnits="userSpaceOnUse" patternTransform="scale(' + (sc || 1) + ') rotate(' + (ang || 0) + ')">' +
       '<g fill="none" stroke="' + gold + '" stroke-width="0.7" opacity="0.38">' +
       '<path d="M24 4L30 18L44 24L30 30L24 44L18 30L4 24L18 18Z"/>' +
       '<rect x="12" y="12" width="24" height="24"/>' +
@@ -94,6 +94,40 @@ App.covers2 = (function () {
     function f(c) { return Math.max(0, Math.min(255, Math.round(amt >= 0 ? c + (255 - c) * amt : c * (1 + amt)))); }
     return '#' + ((1 << 24) + (f(r) << 16) + (f(g) << 8) + f(b)).toString(16).slice(1);
   }
+  /* تحويل hex ⇄ HSL عشان التنويع يبقى في الدرجة مش في الإضاءة بس */
+  function toHsl(hex) {
+    var n = parseInt(String(hex).replace('#', ''), 16);
+    var r = ((n >> 16) & 255) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+    var mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+    var hh = 0;
+    if (d) {
+      if (mx === r) hh = ((g - b) / d) % 6;
+      else if (mx === g) hh = (b - r) / d + 2;
+      else hh = (r - g) / d + 4;
+      hh *= 60;
+    }
+    var l = (mx + mn) / 2;
+    var sat = d ? d / (1 - Math.abs(2 * l - 1)) : 0;
+    return { h: (hh + 360) % 360, s: sat * 100, l: l * 100 };
+  }
+  function fromHsl(hh, ss, ll) {
+    hh = ((hh % 360) + 360) % 360; ss = Math.max(0, Math.min(100, ss)) / 100; ll = Math.max(0, Math.min(100, ll)) / 100;
+    var c = (1 - Math.abs(2 * ll - 1)) * ss, x = c * (1 - Math.abs((hh / 60) % 2 - 1)), m = ll - c / 2;
+    var r = 0, g = 0, b = 0;
+    if (hh < 60) { r = c; g = x; } else if (hh < 120) { r = x; g = c; }
+    else if (hh < 180) { g = c; b = x; } else if (hh < 240) { g = x; b = c; }
+    else if (hh < 300) { r = x; b = c; } else { r = c; b = x; }
+    function q(v) { return Math.max(0, Math.min(255, Math.round((v + m) * 255))); }
+    return '#' + ((1 << 24) + (q(r) << 16) + (q(g) << 8) + q(b)).toString(16).slice(1);
+  }
+  /* tone: إزاحة درجة اللون والتشبّع والإضاءة مع حدود — عشان الخلفية ما تبقاش سودة ولا فاقعة */
+  function tone(hex, dh, ds, dl, lo, hi) {
+    var c = toHsl(hex);
+    var l = c.l + dl;
+    if (lo !== undefined && l < lo) l = lo;
+    if (hi !== undefined && l > hi) l = hi;
+    return fromHsl(c.h + dh, Math.max(0, Math.min(100, c.s + ds)), l);
+  }
   var KA = { prophets: 'prophet', duas: 'dua', ghazawat: 'ghazwa', miracles: 'prophet', sahaba: 'prophet',
     seerah: 'book', calendar: 'hajj', zakat: 'hajj', faraid: 'book', habits: 'asma', wird: 'quran',
     search: 'book', quiz: 'book', ramadan: 'hajj', mosque: 'hajj', tree: 'prophet', library: 'book',
@@ -138,16 +172,24 @@ App.covers2 = (function () {
     var rot = (h % 4) * 15;
     var pid = 'pt' + (h % 997);
     /* تنويع بالـseed: درجة الذهب وزاوية الزاوية الزخرفية — عشان كتب الحديث ما يبقوش نسخة واحدة */
-    var gd = shade(p.gold, ((h % 9) - 4) * 0.05);
-    var bgv = shade(p.bg, ((h % 11) - 5) * 0.075);
+    /* تنويع بالـseed لكل الأقسام مش الكتب بس: درجة اللون + التشبّع + الإضاءة + الزاوية + دوران النقشة */
+    var dh = ((h % 7) - 3) * 7;                 /* ±٢١° في درجة اللون */
+    var bgv = tone(p.bg, dh, ((h % 5) - 2) * 3.5, ((h % 11) - 5) * 2.6, 12, 30);
+    var bg2v = tone(p.bg2, dh, ((h % 5) - 2) * 3.5, ((h % 11) - 5) * 2.2, 6, 18);
+    var gd = tone(p.gold, ((h % 5) - 2) * 4, 0, ((h % 9) - 4) * 3.2, 48, 72);
     var corner = (h % 4) * 90;
+    var pang = (h % 6) * 15;
     if (mode === 'thumb') {
       /* نسخة مصغّرة: الزخرفة والرمز بس، بلا نص — مقروءة في ٤٤×٦٠ */
       return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 140" width="96" height="140">' +
-        '<rect width="96" height="140" fill="' + p.bg + '"/>' +
-        '<g transform="translate(16 38) scale(1)">' + icon(kind, p.gold) + '</g>' +
-        '<rect x="4" y="4" width="88" height="132" fill="none" stroke="' + p.gold + '" stroke-width="1.4" opacity="0.8"/>' +
+        pattern(pid, gd, pang, 0.55) +
+        '<rect width="96" height="140" fill="' + bgv + '"/>' +
+        '<rect width="96" height="140" fill="url(#' + pid + ')"/>' +
+        '<rect x="3.5" y="3.5" width="89" height="133" fill="none" stroke="' + gd + '" stroke-width="1.3" opacity="0.85"/>' +
+        '<g transform="translate(16 38) scale(1)">' + icon(kind, gd) + '</g>' +
+        '<g transform="rotate(' + corner + ' 48 70)"><path d="M9 9h9M9 9v9" fill="none" stroke="' + gd + '" stroke-width="1.5" opacity="0.8"/>' +
+        '<path d="M87 131h-9M87 131v-9" fill="none" stroke="' + gd + '" stroke-width="1.5" opacity="0.8"/></g>' +
         '</svg>');
     }
     var lines = wrap(title, lines3(title), 3);
@@ -166,18 +208,18 @@ App.covers2 = (function () {
     var label = LABEL[kind] || '';
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 340" width="240" height="340">' +
-      pattern(pid, gd, (h % 6) * 15) +
+      pattern(pid, gd, pang) +
       '<rect width="240" height="340" fill="' + bgv + '"/>' +
       '<rect width="240" height="340" fill="url(#' + pid + ')" transform="rotate(' + rot + ' 120 170)"/>' +
       '<rect width="240" height="340" fill="url(#g' + pid + ')"/>' +
       '<defs><radialGradient id="g' + pid + '" cx="50%" cy="38%" r="72%">' +
-      '<stop offset="0%" stop-color="' + p.bg + '" stop-opacity="0.15"/><stop offset="100%" stop-color="' + p.bg2 + '" stop-opacity="0.92"/></radialGradient></defs>' +
+      '<stop offset="0%" stop-color="' + bgv + '" stop-opacity="0.15"/><stop offset="100%" stop-color="' + bg2v + '" stop-opacity="0.92"/></radialGradient></defs>' +
       '<rect x="7" y="7" width="226" height="326" fill="none" stroke="' + gd + '" stroke-width="1.6" opacity="0.85"/>' +
       '<rect x="12" y="12" width="216" height="316" fill="none" stroke="' + gd + '" stroke-width="0.7" opacity="0.55"/>' +
       '<g transform="rotate(' + corner + ' 120 170)"><path d="M20 20h26M20 20v26" fill="none" stroke="' + gd + '" stroke-width="2" opacity="0.75"/>' +
       '<path d="M220 320h-26M220 320v-26" fill="none" stroke="' + gd + '" stroke-width="2" opacity="0.75"/>' +
       '<circle cx="120" cy="20" r="2.4" fill="' + gd + '" opacity="0.8"/><circle cx="120" cy="320" r="2.4" fill="' + gd + '" opacity="0.8"/></g>' +
-      '<g transform="translate(78 40) scale(1.3)">' + icon(kind, p.gold) + '</g>' +
+      '<g transform="translate(78 40) scale(1.3)">' + icon(kind, gd) + '</g>' +
       '<line x1="84" y1="' + y0 + '" x2="156" y2="' + y0 + '" stroke="' + gd + '" stroke-width="1" opacity="0.75"/>' +
       tt +
       (label ? '<text x="120" y="322" text-anchor="middle" font-family="Cairo, sans-serif" font-size="10.5" letter-spacing="2.5" fill="' + gd + '">' + esc(label) + '</text>' : '') +
