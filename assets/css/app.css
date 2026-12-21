@@ -444,3 +444,9 @@ body:not(.light) #view .pa-night{background:linear-gradient(160deg,rgba(30,40,70
 .adh-banner{height:112px;border-radius:var(--r-l);background-size:cover;background-position:center;position:relative;overflow:hidden;margin-bottom:14px}
 .adh-banner:after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(8,30,26,.74),rgba(8,30,26,.08))}
 .adh-banner b{position:absolute;bottom:12px;right:16px;color:#FFFFFF;font-size:var(--fs-l);z-index:1;font-weight:700}
+
+/* ---- أسماء الله: شرح بمصدر ---- */
+.name-mean{font-size:var(--fs-s);line-height:2.05;color:var(--text);text-align:justify;
+  background:var(--tint,rgba(212,162,76,.10));border:1px solid var(--line2,rgba(212,162,76,.28));
+  border-radius:14px;padding:12px 14px;margin-top:4px;}
+.name-src{margin-top:10px;font-size:var(--fs-xs);color:var(--muted);line-height:1.8;text-align:center}

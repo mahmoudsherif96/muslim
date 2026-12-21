@@ -177,7 +177,7 @@ App.covers2 = (function () {
     var bgv = tone(p.bg, dh, ((h % 5) - 2) * 3.5, ((h % 11) - 5) * 2.6, 12, 30);
     var bg2v = tone(p.bg2, dh, ((h % 5) - 2) * 3.5, ((h % 11) - 5) * 2.2, 6, 18);
     var gd = tone(p.gold, ((h % 5) - 2) * 4, 0, ((h % 9) - 4) * 3.2, 48, 72);
-    var corner = (h % 4) * 90;
+
     var pang = (h % 6) * 15;
     if (mode === 'thumb') {
       /* نسخة مصغّرة: الزخرفة والرمز بس، بلا نص — مقروءة في ٤٤×٦٠ */
@@ -188,8 +188,9 @@ App.covers2 = (function () {
         '<rect width="96" height="140" fill="url(#' + pid + ')"/>' +
         '<rect x="3.5" y="3.5" width="89" height="133" fill="none" stroke="' + gd + '" stroke-width="1.3" opacity="0.85"/>' +
         '<g transform="translate(16 38) scale(1)">' + icon(kind, gd) + '</g>' +
-        '<g transform="rotate(' + corner + ' 48 70)"><path d="M9 9h9M9 9v9" fill="none" stroke="' + gd + '" stroke-width="1.5" opacity="0.8"/>' +
-        '<path d="M87 131h-9M87 131v-9" fill="none" stroke="' + gd + '" stroke-width="1.5" opacity="0.8"/></g>' +
+        '<g fill="none" stroke="' + gd + '" stroke-width="1.5" opacity="0.8">' +
+        '<path d="M9 9h9M9 9v9"/><path d="M87 9h-9M87 9v9"/>' +
+        '<path d="M9 131h9M9 131v-9"/><path d="M87 131h-9M87 131v-9"/></g>' +
         '</svg>');
     }
     var lines = wrap(title, lines3(title), 3);
@@ -216,13 +217,13 @@ App.covers2 = (function () {
       '<stop offset="0%" stop-color="' + bgv + '" stop-opacity="0.15"/><stop offset="100%" stop-color="' + bg2v + '" stop-opacity="0.92"/></radialGradient></defs>' +
       '<rect x="7" y="7" width="226" height="326" fill="none" stroke="' + gd + '" stroke-width="1.6" opacity="0.85"/>' +
       '<rect x="12" y="12" width="216" height="316" fill="none" stroke="' + gd + '" stroke-width="0.7" opacity="0.55"/>' +
-      '<g transform="rotate(' + corner + ' 120 170)"><path d="M20 20h26M20 20v26" fill="none" stroke="' + gd + '" stroke-width="2" opacity="0.75"/>' +
-      '<path d="M220 320h-26M220 320v-26" fill="none" stroke="' + gd + '" stroke-width="2" opacity="0.75"/>' +
-      '<circle cx="120" cy="20" r="2.4" fill="' + gd + '" opacity="0.8"/><circle cx="120" cy="320" r="2.4" fill="' + gd + '" opacity="0.8"/></g>' +
+      '<g fill="none" stroke="' + gd + '" stroke-width="2" opacity="0.75">' +
+      '<path d="M20 20h26M20 20v26"/><path d="M220 20h-26M220 20v26"/>' +
+      '<path d="M20 320h26M20 320v-26"/><path d="M220 320h-26M220 320v-26"/></g>' +
+      '<circle cx="120" cy="20" r="2.4" fill="' + gd + '" opacity="0.8"/><circle cx="120" cy="320" r="2.4" fill="' + gd + '" opacity="0.8"/>' +
       '<g transform="translate(78 40) scale(1.3)">' + icon(kind, gd) + '</g>' +
       '<line x1="84" y1="' + y0 + '" x2="156" y2="' + y0 + '" stroke="' + gd + '" stroke-width="1" opacity="0.75"/>' +
       tt +
-      (label ? '<text x="120" y="322" text-anchor="middle" font-family="Cairo, sans-serif" font-size="10.5" letter-spacing="2.5" fill="' + gd + '">' + esc(label) + '</text>' : '') +
       sb +
       '</svg>');
   };

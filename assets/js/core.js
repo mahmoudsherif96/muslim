@@ -53,11 +53,16 @@ App.store = {
 
 App.settings = function () {
   if (!App.state.settings) {
-    var d = App.store.get('settings', null);
-    if (!d) d = { theme: 'ivory', mode: 'light', font: 2, city: { n: 'القاهرة', la: 30.0444, lo: 31.2357, c: 'مصر' },
+    var DEF = { theme: 'ivory', mode: 'light', font: 2, city: { n: 'القاهرة', la: 30.0444, lo: 31.2357, c: 'مصر' },
       method: 'egypt', asr: 'shafi', reciter: '92', notif: 10, notifOn: false,
       tsbDailyOn: false, tsbDailyTime: '21:00', tsbGoalOn: false, dndOn: false,
       salawatDaily: false, salawatDailyTime: '20:00', bg: {} };
+    var d = App.store.get('settings', null);
+    if (!d || typeof d !== 'object') d = DEF;
+    /* كل مفتاح ناقص في الإعدادات المحفوظة (نسخة قديمة من التطبيق) بياخد قيمته الافتراضية */
+    for (var k in DEF) { if (d[k] === undefined || d[k] === null) d[k] = DEF[k]; }
+    if (!d.city || d.city.la === undefined || d.city.lo === undefined) d.city = DEF.city;
+    if (!d.bg || typeof d.bg !== 'object') d.bg = {};
     if (!d.theme || d.theme === 'dark' || d.theme === 'light') { d.theme = 'ivory'; }
     /* ترقية مرة واحدة: التطبيق يفتح على الثيم النهاري الجديد بدل القديم الغامق */
     var LIGHT = ['ivory', 'mint', 'sky', 'blush', 'stone'];
@@ -1122,9 +1127,15 @@ App.DAILY_CH = {"صحيح البخاري": {"8": "كتاب الإيمان", "19"
 /* توثيق حديث اليوم: اسم الكتاب (الفصل) ورقم الحديث في مكانهم الصح */
 App.dailyRef = function (hd) {
   if (!hd) return '';
-  var m = App.DAILY_CH && App.DAILY_CH[hd.src];
-  var chap = m && m[String(hd.b)];
-  return (chap ? chap : ('كتاب ' + App.num(String(hd.no)))) + ' · حديث ' + App.num(String(hd.b));
+  var chap = hd.chap || '';
+  if (!chap) {
+    var m = App.DAILY_CH && App.DAILY_CH[hd.src];
+    chap = (m && m[String(hd.b)]) || '';
+  }
+  /* الرقم بالترقيم القياسي، وحرف الرواية لو موجود (٤٤أ / ٥٢ج) */
+  var num = (hd.b === null || hd.b === undefined) ? ''
+    : (' · حديث ' + App.num(String(hd.b)) + (hd.suf || ''));
+  return (chap || hd.src) + num;
 };
 
 App.GRADE_AR = {

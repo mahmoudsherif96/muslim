@@ -93,7 +93,7 @@ App.screens.prophets = function (v) {
     v.appendChild(list);
     (d.prophets || []).forEach(function (pr) {
       var cnt = (pr.ayat || []).length;
-      var cntTxt = cnt ? 'مواضع في القرآن' : '';
+      var cntTxt = cnt ? 'القصة كاملة' : '';
       list.appendChild(App.itemRow(pr.name, cntTxt,
         function () { App.go('prophet', { n: pr.n }); }, { num: pr.n }));
     });

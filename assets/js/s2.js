@@ -319,22 +319,22 @@ App.screens.qibla = function (v) {
 
   var comp = App.el('div', 'compass');
   comp.innerHTML = '<div class="rose" id="qrose">' +
-    '<svg viewBox="0 0 100 100" width="190" height="190">' +
-    '<circle cx="50" cy="50" r="46" fill="none" stroke="rgba(216,178,106,.25)" stroke-width="1"/>' +
-    '<text x="50" y="11" text-anchor="middle" font-size="7" fill="#C8A96A">ش</text>' +
-    '<text x="50" y="95" text-anchor="middle" font-size="7" fill="#7E8C86">ج</text>' +
-    '<text x="92" y="53" text-anchor="middle" font-size="7" fill="#7E8C86">ق</text>' +
-    '<text x="8" y="53" text-anchor="middle" font-size="7" fill="#7E8C86">غ</text>' +
-    '<g id="qneedle" transform="rotate(0 50 50)">' +
-    '<path d="M50 10 L57 50 L50 45 L43 50 Z" fill="#D8B26A"/>' +
-    '<path d="M50 90 L43 50 L50 55 L57 50 Z" fill="rgba(255,255,255,.16)"/>' +
+    '<svg viewBox="0 0 128 128" width="204" height="204" font-family="Cairo, sans-serif">' +
+    '<circle cx="64" cy="64" r="44" fill="none" stroke="rgba(216,178,106,.25)" stroke-width="1"/>' +
+    '<text x="64" y="10" text-anchor="middle" font-size="9" fill="#C8A96A">شمال</text>' +
+    '<text x="64" y="126" text-anchor="middle" font-size="9" fill="#7E8C86">جنوب</text>' +
+    '<text x="121" y="67" text-anchor="start" font-size="9" fill="#7E8C86">شرق</text>' +
+    '<text x="7" y="67" text-anchor="end" font-size="9" fill="#7E8C86">غرب</text>' +
+    '<g id="qneedle" transform="rotate(0 64 64)">' +
+    '<path d="M64 22 L71 64 L64 59 L57 64 Z" fill="#D8B26A"/>' +
+    '<path d="M64 106 L57 64 L64 69 L71 64 Z" fill="rgba(255,255,255,.16)"/>' +
     '</g></svg></div>';
   box.appendChild(comp);
   v.appendChild(box);
 
   var rose = comp.querySelector('#qrose');
   var needle = comp.querySelector('#qneedle');
-  needle.setAttribute('transform', 'rotate(' + bearing + ' 50 50)');
+  needle.setAttribute('transform', 'rotate(' + bearing + ' 64 64)');
 
   /* سطور الحالة: مصدر الموقع ودقته وعمره */
   var info = App.el('div', 'card');

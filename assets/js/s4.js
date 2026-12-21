@@ -1,4 +1,16 @@
 /* ===== مسلم — screens part 4: ruqyah, duas, asma, calendar, zakat, wird, search, settings ===== */
+/* صوت الرقية من ملفات القرآن الموجودة جوه التطبيق — مفيش أي ملف صوت جديد */
+App.ruqyahAudio = function (it) {
+  var src = String((it && it.src) || ''), t = String((it && it.t) || '');
+  if (src.indexOf('الفاتحة') >= 0) return ['audio/quran/001.opus'];
+  if (src.indexOf('الإخلاص والفلق والناس') >= 0 || src.indexOf('المعوذتين') >= 0) {
+    if (t.indexOf('قُلْ هُوَ') >= 0) return ['audio/quran/112.opus'];
+    if (t.indexOf('ٱلْفَلَقِ') >= 0) return ['audio/quran/113.opus'];
+    if (t.indexOf('ٱلنَّاسِ') >= 0) return ['audio/quran/114.opus'];
+  }
+  return null;
+};
+
 App.screens.ruqyah = function (v) {
   App.title('الرقية الشرعية', 'من الكتاب والسنة');
   App.load('data/ruqyah.json', function (d) {
@@ -11,15 +23,20 @@ App.screens.ruqyah = function (v) {
         (function (it) {
           var c = App.el('div', 'card');
           c.style.marginBottom = '9px';
+          var ap = App.ruqyahAudio(it);
           c.innerHTML = '<div class="qtext" style="font-size:var(--fs-l);line-height:1.95">' + App.esc(it.t) + '</div>' +
             '<div class="muted" style="margin-top:8px">' + App.esc(it.src) + '</div>' +
-            '<div class="row" style="margin-top:8px"><button class="mini" data-sh="1">↗</button></div>';
+            '<div class="row" style="margin-top:8px">' +
+            (ap ? '<button class="mini" data-play="1" style="margin-right:8px">▶ اسمع</button>' : '') +
+            '<button class="mini" data-sh="1">↗</button></div>';
           c.querySelector('[data-sh]').onclick = function () { App.share(it.t + '\n\n(' + it.src + ')'); };
+          if (ap) c.querySelector('[data-play]').onclick = function () { App.audio.play(ap, 0, it.src); };
           v.appendChild(c);
         })(d.sections[s].items[i]);
       }
     }
     v.appendChild(App.srcNote(d.source));
+    v.appendChild(App.el('div', 'muted', 'الصوت متاح للعناصر اللي لها تسجيل جوه التطبيق: الفاتحة والإخلاص والفلق والناس. باقي الآيات والأدعية مكتوبة بالنص، وتقدر تسمعها من مشغّل القرآن أو الأذكار.'));
   });
 };
 
@@ -75,7 +92,9 @@ App.screens.asma = function (v) {
           var sh = App.$('sheet');
           sh.querySelector('.sheet-inner').innerHTML =
             '<div class="center" style="font-family:AmiriQuran,serif;font-size:var(--fs-xl);color:var(--gold2);padding:14px 0">' + App.esc(n.n) + '</div>' +
-            '<div class="center muted">' + App.esc(n.m || '') + '</div>' +
+            (n.m ? '<div class="name-mean">' + App.esc(n.m) + '</div>' : '') +
+            (n.msrc ? '<div class="name-src">المصدر: ' + App.esc(n.msrc) +
+              (n.mpage ? ' — ص ' + App.num(String(n.mpage)) : '') + '</div>' : '') +
             (n.ref ? '<div class="center" style="margin-top:12px;font-size:var(--fs-s);color:var(--muted)">' + App.esc(n.ref) + '</div>' : '');
           sh.classList.remove('hidden');
         };
