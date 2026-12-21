@@ -80,6 +80,25 @@ App.screens.hajjStep = function (v, p) {
       if (st.dua.ref) { var r = App.el('div', 'muted'); r.style.fontSize = '11.5px'; r.textContent = st.dua.ref; dc.appendChild(r); }
       v.appendChild(dc);
     }
+    if (st.src && st.src.text) {
+      var sc = App.el('div', 'card');
+      var sl = App.el('div', 'muted', 'نص المصدر');
+      sl.style.fontSize = 'var(--fs-xs)';
+      sc.appendChild(sl);
+      var sq = App.el('div', '');
+      sq.style.cssText = 'margin-top:6px;line-height:2;font-size:var(--fs-s)';
+      sq.textContent = '«' + st.src.text + '»';
+      sc.appendChild(sq);
+      var sn = App.el('div', 'muted');
+      sn.style.cssText = 'font-size:11.5px;margin-top:6px';
+      sn.textContent = st.src.name;
+      sc.appendChild(sn);
+      var su = App.el('div', 'muted');
+      su.style.cssText = 'font-size:10.5px;margin-top:2px;direction:ltr;text-align:left;unicode-bidi:plaintext;opacity:.8;word-break:break-word';
+      su.textContent = st.src.url;
+      sc.appendChild(su);
+      v.appendChild(sc);
+    }
     App.ayatBlock(v, st.ayat || [], null);
     v.appendChild(App.srcNote((st.source && st.source.name ? st.source.name : '') + (st.source && st.source.section ? ' — ' + st.source.section : '')));
   });
