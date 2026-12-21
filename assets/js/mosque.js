@@ -39,8 +39,34 @@ App.screens.mosque = function (v) {
   var listWrap = App.el('div', '');
   v.appendChild(listWrap);
 
-  function render(rows, note) {
+  function drawMap(rows, la, lo) {
+    if (!window.L || la === undefined || lo === undefined) return;
+    var box = App.el('div', 'card');
+    box.style.cssText = 'padding:0;overflow:hidden;margin-bottom:10px';
+    var md = App.el('div', '');
+    md.style.cssText = 'height:250px;width:100%;direction:ltr';
+    box.appendChild(md);
+    var cap = App.el('div', 'muted', 'الخريطة من OpenStreetMap — محتاجة نت. القايمة تحت بتشتغل من غيره.');
+    cap.style.cssText = 'font-size:10.5px;padding:6px 10px';
+    box.appendChild(cap);
+    listWrap.appendChild(box);
+    try {
+      var map = L.map(md, { zoomControl: true, attributionControl: true }).setView([la, lo], 14);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' }).addTo(map);
+      L.circleMarker([la, lo], { radius: 7, color: '#2f9e7a', fillColor: '#2f9e7a', fillOpacity: 0.9 }).addTo(map).bindPopup('موقعك');
+      var pts = [[la, lo]];
+      for (var i = 0; i < rows.length; i++) {
+        pts.push([rows[i].lat, rows[i].lon]);
+        L.marker([rows[i].lat, rows[i].lon]).addTo(map).bindPopup(rows[i].name);
+      }
+      try { map.fitBounds(pts, { padding: [24, 24], maxZoom: 15 }); } catch (e) {}
+      setTimeout(function () { try { map.invalidateSize(); } catch (e) {} }, 250);
+    } catch (e) {}
+  }
+
+  function render(rows, note, la, lo) {
     listWrap.innerHTML = '';
+    if (rows && rows.length) drawMap(rows, la, lo);
     if (note) {
       var n = App.el('div', 'card');
       n.innerHTML = '<div class="muted" style="line-height:1.9;font-size:var(--fs-s)">' + App.esc(note) + '</div>';
@@ -62,7 +88,7 @@ App.screens.mosque = function (v) {
   }
 
   if (st && st.rows && st.rows.length) {
-    render(st.rows, 'آخر نتيجة محفوظة من ' + st.when + '.');
+    render(st.rows, 'آخر نتيجة محفوظة من ' + st.when + '.', st.la, st.lo);
   }
 
   btn.onclick = function () {
@@ -80,7 +106,7 @@ App.screens.mosque = function (v) {
         try { data = JSON.parse(txt); } catch (e) { data = null; }
         if (!data || !data.elements) {
           status.textContent = 'مفيش نت أو الخريطة مش بترد دلوقتي. جرّب تاني بعد شوية.';
-          if (st && st.rows && st.rows.length) render(st.rows, 'دي آخر نتيجة كانت محفوظة من ' + st.when + '.');
+          if (st && st.rows && st.rows.length) render(st.rows, 'دي آخر نتيجة كانت محفوظة من ' + st.when + '.', st.la, st.lo);
           return;
         }
         var rows = [];
@@ -100,8 +126,8 @@ App.screens.mosque = function (v) {
         }
         status.textContent = 'لقيت ' + App.num(String(rows.length)) + ' مسجد في ٣ كم حوالي موقعك.';
         var now = new Date();
-        App.store.set('mosqueLast', { rows: rows, when: App.gregLabelOf(now) + ' ' + App.fmtTime(now.getHours() + now.getMinutes() / 60) });
-        render(rows, '');
+        App.store.set('mosqueLast', { rows: rows, la: la, lo: lo, when: App.gregLabelOf(now) + ' ' + App.fmtTime(now.getHours() + now.getMinutes() / 60) });
+        render(rows, '', la, lo);
       });
     }, function () {
       btn.disabled = false;
