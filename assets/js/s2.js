@@ -492,7 +492,7 @@ App.screens.adhkar = function (v) {
         (function (c, i) {
           list.appendChild(App.itemRow(c.t, App.num(String(c.items.length)) + ' ' + App.dhikrWord(c.items.length), function () {
             App.go('adhkarCat', { i: i });
-          }, { icon: App.IC.beads, img: App.coverURI ? App.coverURI(c.t, 'أذكار', 'adhkar' + c.t, 'adhkar') : null }));
+          }, { icon: App.IC.beads, img: App.coverURI ? App.coverURI(c.t, 'أذكار', 'adhkar' + c.t, 'adhkar', 'thumb') : null }));
         })(c, i);
       }
       if (!shown) list.innerHTML = '<div class="empty">لا نتائج</div>';

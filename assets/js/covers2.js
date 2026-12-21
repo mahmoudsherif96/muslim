@@ -21,8 +21,8 @@ App.covers2 = (function () {
   };
 
   /* زخرفة الخلفية: شبكة نجوم ثمانية متداخلة */
-  function pattern(id, gold) {
-    return '<defs><pattern id="' + id + '" width="48" height="48" patternUnits="userSpaceOnUse" patternTransform="rotate(0)">' +
+  function pattern(id, gold, ang) {
+    return '<defs><pattern id="' + id + '" width="48" height="48" patternUnits="userSpaceOnUse" patternTransform="rotate(' + (ang || 0) + ')">' +
       '<g fill="none" stroke="' + gold + '" stroke-width="0.7" opacity="0.38">' +
       '<path d="M24 4L30 18L44 24L30 30L24 44L18 30L4 24L18 18Z"/>' +
       '<rect x="12" y="12" width="24" height="24"/>' +
@@ -88,6 +88,17 @@ App.covers2 = (function () {
       '<path d="M18 54a4 4 0 0 0 4 4h30" /><path d="M24 26h20M24 34h20M24 42h12" stroke-width="1.8"/></g>';
   }
 
+  function shade(hex, amt) {
+    var n = parseInt(String(hex).replace('#', ''), 16);
+    var r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    function f(c) { return Math.max(0, Math.min(255, Math.round(amt >= 0 ? c + (255 - c) * amt : c * (1 + amt)))); }
+    return '#' + ((1 << 24) + (f(r) << 16) + (f(g) << 8) + f(b)).toString(16).slice(1);
+  }
+  var KA = { prophets: 'prophet', duas: 'dua', ghazawat: 'ghazwa', miracles: 'prophet', sahaba: 'prophet',
+    seerah: 'book', calendar: 'hajj', zakat: 'hajj', faraid: 'book', habits: 'asma', wird: 'quran',
+    search: 'book', quiz: 'book', ramadan: 'hajj', mosque: 'hajj', tree: 'prophet', library: 'book',
+    books: 'book', hadithBooks: 'hadith' };
+
   var LABEL = { quran: 'القرآن', adhkar: 'أذكار', ghazwa: 'غزوة', prophet: 'نبي', hadith: 'حديث',
     dua: 'دعاء', asma: 'أسماء الله', hajj: 'مناسك', ruqyah: 'رقية', book: 'كتاب' };
 
@@ -120,18 +131,23 @@ App.covers2 = (function () {
 
   /* الغلاف: ٢٤٠×٣٤٠ */
   App.cover2 = function (kind, title, sub, seed, mode) {
+    kind = KA[kind] || kind;
     var p = PAL[kind] || PAL['default'];
     var str = String(seed || title || 'x'), h = 0, i;
     for (i = 0; i < str.length; i++) h = (h * 37 + str.charCodeAt(i)) % 99991;
     var rot = (h % 4) * 15;
     var pid = 'pt' + (h % 997);
+    /* تنويع بالـseed: درجة الذهب وزاوية الزاوية الزخرفية — عشان كتب الحديث ما يبقوش نسخة واحدة */
+    var gd = shade(p.gold, ((h % 9) - 4) * 0.05);
+    var bgv = shade(p.bg, ((h % 11) - 5) * 0.075);
+    var corner = (h % 4) * 90;
     if (mode === 'thumb') {
       /* نسخة مصغّرة: الزخرفة والرمز بس، بلا نص — مقروءة في ٤٤×٦٠ */
       return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 130" width="96" height="130">' +
-        '<rect width="96" height="130" fill="' + p.bg + '"/>' +
-        '<g transform="translate(16 33) scale(1)">' + icon(kind, p.gold) + '</g>' +
-        '<rect x="4" y="4" width="88" height="122" fill="none" stroke="' + p.gold + '" stroke-width="1.4" opacity="0.8"/>' +
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 140" width="96" height="140">' +
+        '<rect width="96" height="140" fill="' + p.bg + '"/>' +
+        '<g transform="translate(16 38) scale(1)">' + icon(kind, p.gold) + '</g>' +
+        '<rect x="4" y="4" width="88" height="132" fill="none" stroke="' + p.gold + '" stroke-width="1.4" opacity="0.8"/>' +
         '</svg>');
     }
     var lines = wrap(title, lines3(title), 3);
@@ -144,27 +160,27 @@ App.covers2 = (function () {
       tt += '<text x="120" y="' + (198 + i * (big + 6)) + '" text-anchor="middle" font-family="Amiri, serif" font-weight="700" font-size="' + big.toFixed(1) +
         '" fill="#fdf8ec">' + esc(lines[i]) + '</text>';
     }
-    var y0 = 198 - 24;
-    var subLines = sub ? splitAt(String(sub).replace(/\s+/g, ' ').trim(), 26) : [];
-    if (subLines.length > 2) subLines = [subLines[0], subLines.slice(1).join(' ')];
+    var y0 = 198 - big - 12;
+    /* سطر المؤلف اتشال من الغلاف: مش مقروء في ١١٢px، ومكتوب أصلًا تحت الغلاف */
     var sb = '';
-    for (i = 0; i < subLines.length; i++)
-      sb += '<text x="120" y="' + (302 + i * 12) + '" text-anchor="middle" font-family="Cairo, sans-serif" font-size="9" fill="' + p.gold + '" opacity="0.82">' + esc(subLines[i]) + '</text>';
     var label = LABEL[kind] || '';
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 340" width="240" height="340">' +
-      pattern(pid, p.gold) +
-      '<rect width="240" height="340" fill="' + p.bg + '"/>' +
+      pattern(pid, gd, (h % 6) * 15) +
+      '<rect width="240" height="340" fill="' + bgv + '"/>' +
       '<rect width="240" height="340" fill="url(#' + pid + ')" transform="rotate(' + rot + ' 120 170)"/>' +
       '<rect width="240" height="340" fill="url(#g' + pid + ')"/>' +
       '<defs><radialGradient id="g' + pid + '" cx="50%" cy="38%" r="72%">' +
       '<stop offset="0%" stop-color="' + p.bg + '" stop-opacity="0.15"/><stop offset="100%" stop-color="' + p.bg2 + '" stop-opacity="0.92"/></radialGradient></defs>' +
-      '<rect x="7" y="7" width="226" height="326" fill="none" stroke="' + p.gold + '" stroke-width="1.6" opacity="0.85"/>' +
-      '<rect x="12" y="12" width="216" height="316" fill="none" stroke="' + p.gold + '" stroke-width="0.7" opacity="0.55"/>' +
+      '<rect x="7" y="7" width="226" height="326" fill="none" stroke="' + gd + '" stroke-width="1.6" opacity="0.85"/>' +
+      '<rect x="12" y="12" width="216" height="316" fill="none" stroke="' + gd + '" stroke-width="0.7" opacity="0.55"/>' +
+      '<g transform="rotate(' + corner + ' 120 170)"><path d="M20 20h26M20 20v26" fill="none" stroke="' + gd + '" stroke-width="2" opacity="0.75"/>' +
+      '<path d="M220 320h-26M220 320v-26" fill="none" stroke="' + gd + '" stroke-width="2" opacity="0.75"/>' +
+      '<circle cx="120" cy="20" r="2.4" fill="' + gd + '" opacity="0.8"/><circle cx="120" cy="320" r="2.4" fill="' + gd + '" opacity="0.8"/></g>' +
       '<g transform="translate(78 40) scale(1.3)">' + icon(kind, p.gold) + '</g>' +
-      '<line x1="84" y1="' + y0 + '" x2="156" y2="' + y0 + '" stroke="' + p.gold + '" stroke-width="1" opacity="0.75"/>' +
+      '<line x1="84" y1="' + y0 + '" x2="156" y2="' + y0 + '" stroke="' + gd + '" stroke-width="1" opacity="0.75"/>' +
       tt +
-      (label ? '<text x="120" y="318" text-anchor="middle" font-family="Cairo, sans-serif" font-size="10.5" letter-spacing="2.5" fill="' + p.gold + '">' + esc(label) + '</text>' : '') +
+      (label ? '<text x="120" y="322" text-anchor="middle" font-family="Cairo, sans-serif" font-size="10.5" letter-spacing="2.5" fill="' + gd + '">' + esc(label) + '</text>' : '') +
       sb +
       '</svg>');
   };

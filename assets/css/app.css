@@ -402,6 +402,16 @@ table.tt tr.now td{background:var(--tint);}
 #view .list.grid .item .t,#view .list.grid .item .s{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #view .list.grid .item .s{opacity:.85}
 
+/* ---- وضع شبكي: الغلاف بعرض الكارت ٩٦:١٤٠ ---- */
+#view .list.grid .item{position:relative;padding:10px 10px 12px;align-items:stretch}
+#view .list.grid .item .cv-thumb{width:100%;height:auto;aspect-ratio:96/140;flex:none;margin:0 0 10px;border-radius:var(--r-8);box-shadow:0 2px 8px rgba(0,0,0,.14)}
+#view .list.grid .item .grow{width:100%;min-width:0}
+#view .list.grid .item .arrow{position:absolute;bottom:10px;left:10px;opacity:.45;margin:0}
+#view .list.grid .item .cv-thumb ~ .arrow,#view .list.grid .item .num.thumb ~ .arrow{display:none}
+#view .list.grid .item .num.thumb{width:100%;height:auto;aspect-ratio:96/140;flex:none;margin:0 0 10px;border-radius:var(--r-8);overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.14);align-self:stretch}
+#view .list.grid .item .num.thumb img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+#view .list.grid .item .t{font-weight:700}
+
 /* ---- كارت آية الصلاة: خلفية ثابتة لكل صلاة ---- */
 #view .pa-card{border-radius:var(--r-l);padding:18px 16px;border:1px solid var(--line2);position:relative;overflow:hidden}
 #view .pa-card .pa-ayah{font-family:'AmiriQuran',serif;font-size:var(--fs-l);line-height:2.1;text-align:center;color:var(--text)}

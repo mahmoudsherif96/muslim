@@ -279,7 +279,7 @@ App.screens.library = function (v) {
             }, {});
             var th = document.createElement('div');
             th.className = 'cv-thumb';
-            try { th.innerHTML = '<img class="cv-img" src="' + App.cover2(b.kind === 'hadith' ? 'hadith' : 'book', b.name, b.author || '', b.id || b.name, 'thumb') + '" alt="">'; } catch (e) {}
+            try { th.innerHTML = '<img class="cv-img" src="' + App.cover2(b.kind === 'hadith' ? 'hadith' : 'book', b.title, b.author || '', b.slug || b.title, 'thumb') + '" alt="">'; } catch (e) {}
             row.insertBefore(th, row.firstChild);
             list.appendChild(row);
           })(books[k]);

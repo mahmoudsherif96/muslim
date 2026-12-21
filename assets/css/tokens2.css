@@ -150,5 +150,6 @@ body .hero-label,body .daily-ref,body .hero-dates{font-size:var(--fs-13)!importa
 
 body .card,body .list,body .item,body .btn,body .sheet-inner{border-radius:var(--r-14)!important;}
 body .icon-btn,body .item .num,body .badge,body .grid .tile{border-radius:var(--r-8)!important;}
-body .hero,body .cover,body .cv-img{border-radius:var(--r-28)!important;}
+body .hero,body .cover{border-radius:var(--r-28)!important;}
+body .cv-img{border-radius:6px!important;}
 body .badge,body .chip,body .pill{border-radius:var(--r-pill)!important;}

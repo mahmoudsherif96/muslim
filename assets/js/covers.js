@@ -122,7 +122,7 @@ App._cesc = function (x) {
   return String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 };
 
-App.coverURI = function (title, sub, seed, kind) {
-  return App.cover2(kind || 'book', title, sub, seed);
+App.coverURI = function (title, sub, seed, kind, mode) {
+  return App.cover2(kind || 'book', title, sub, seed, mode);
 };
 

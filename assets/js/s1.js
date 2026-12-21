@@ -204,7 +204,7 @@ App.relatedSections = function (v, exclude) {
       list.appendChild(App.itemRow(it[1], it[2], function () {
         if (it[0] === '__shareapp') { App.shareApp(); return; }
         App.go(it[0]);
-      }, { icon: App.IC[it[3]], compact: true, img: App.coverURI ? App.coverURI(it[1], 'قسم', 'home' + it[0]) : null }));
+      }, { icon: App.IC[it[3]], compact: true, img: App.coverURI ? App.coverURI(it[1], 'قسم', 'home' + it[0], it[0], 'thumb') : null }));
     })(rows[j]);
   }
 };

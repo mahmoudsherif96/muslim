@@ -219,7 +219,7 @@ App.screens.ghazawat = function (v) {
       (function (b, idx) {
         l.appendChild(App.itemRow(b.name, (b.title || '').slice(0, 60), function () {
           App.go('ghazwa', { i: idx });
-        }, { icon: App.IC.shield }));
+        }, { icon: App.IC.shield, img: App.coverURI ? App.coverURI(b.name, 'غزوة', 'ghazwa' + b.name, 'ghazwa', 'thumb') : null }));
       })(d.battles[i], i);
     }
     v.appendChild(App.srcNote(d.src + ' — النص منقول كما هو من الكتاب الموجود في التطبيق، من غير أي إعادة صياغة.'));
