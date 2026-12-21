@@ -33,47 +33,56 @@ def clause_starts(t):
 # منسك -> (المفتاح, نص المرساة الحرفي)
 ANCHOR = {
  'hajj': {
-  1:  ('hajj', 'أحرم الحاج "المتمتع" من مكانه الذي هو نازل فيه'),
-  2:  ('hajj', 'بالحج قائلاً'),
-  3:  ('umrah', 'ثم يتقدم نحو الحجر الأسود ليبتدئ طوافه منه'),
-  4:  ('umrah', 'فإذا دنا من الصفا قرأ قوله تعالى'),
-  5:  ('hajj', 'ثم يخرج إلى منى فيصلى بها الظهر والعصر'),
-  6:  ('hajj', 'ثم يقف داخل حدود عرفة حتى غروب الشمس'),
-  7:  ('hajj', 'فإذا غربت الشمس دفع الحاج إلى مزدلفة بسكينة ووقار'),
-  8:  ('hajj', 'فإذا وصل جمرة العقبة الكبرى وهي القريبة من مكة'),
-  9:  ('hajj', 'فإذا فرغ من الرمي ذبح هديه إن كان متمتعًا أو قارنًا'),
-  10: ('hajj', 'ثم يحلق الرجل رأسه أو يقصره، والحلق أفضل'),
-  11: ('hajj', 'وبعد التحلل الأول يتوجه الحاج إلى مكة ليطوف بالبيت طواف الإفاضة'),
-  12: ('hajj', 'ويجب على الحاج أن يرمي الجمرات الثلاث في أيام التشريق'),
-  13: ('hajj', 'فلا يخرج حتى يطوف بالبيت طواف الوداع'),
+  'الإحرام':  ('hajj', 'أحرم الحاج "المتمتع" من مكانه الذي هو نازل فيه'),
+  'التلبية':  ('hajj', 'بالحج قائلاً'),
+  'طواف القدوم':  ('umrah', 'ثم يتقدم نحو الحجر الأسود ليبتدئ طوافه منه'),
+  'السعي بين الصفا والمروة':  ('umrah', 'فإذا دنا من الصفا قرأ قوله تعالى'),
+  'المبيت بمنى يوم التروية':  ('hajj', 'ثم يخرج إلى منى فيصلى بها الظهر والعصر'),
+  'الوقوف بعرفة':  ('hajj', 'ثم يقف داخل حدود عرفة حتى غروب الشمس'),
+  'المبيت بمزدلفة':  ('hajj', 'فإذا غربت الشمس دفع الحاج إلى مزدلفة بسكينة ووقار'),
+  'رمي جمرة العقبة':  ('hajj', 'فإذا وصل جمرة العقبة الكبرى وهي القريبة من مكة'),
+  'ذبح الهدي':  ('hajj', 'فإذا فرغ من الرمي ذبح هديه إن كان متمتعًا أو قارنًا'),
+  'الحلق أو التقصير والتحلل': ('hajj', 'ثم يحلق الرجل رأسه أو يقصره، والحلق أفضل'),
+  'طواف الإفاضة': ('hajj', 'وبعد التحلل الأول يتوجه الحاج إلى مكة ليطوف بالبيت طواف الإفاضة'),
+  'المبيت بمنى أيام التشريق ورمي الجمرات': ('hajj', 'ويجب على الحاج أن يرمي الجمرات الثلاث في أيام التشريق'),
+  'طواف الوداع': ('hajj', 'فلا يخرج حتى يطوف بالبيت طواف الوداع'),
  },
  'umrah': {
-  1: ('umrah', 'يسن لمريد العمرة إذا وصل الميقات أن يغتسل ويتنظف'),
-  2: ('umrah', 'ثم يشرع بعدها في التلبية قائلاً'),
-  3: ('umrah', 'ويطوف بالبيت سبعة أشواط مبتدئا بالحجر الأسود'),
-  4: ('umrah', 'ثم يتقدم إلى مقام إبراهيم ويقرأ قوله تعالى'),
-  5: ('umrah', 'فإذا وصل إلى المروة صعد عليها وفعل ما فعله على الصفا'),
-  6: ('umrah', 'فإذا أتم السعي فإنه يحلق رأسه أو يقصره إن كان رجلاً'),
+  'الإحرام': ('umrah', 'يسن لمريد العمرة إذا وصل الميقات أن يغتسل ويتنظف'),
+  'التلبية': ('umrah', 'ثم يشرع بعدها في التلبية قائلاً'),
+  'الطواف حول الكعبة': ('umrah', 'ويطوف بالبيت سبعة أشواط مبتدئا بالحجر الأسود'),
+  'ركعتا الطواف': ('umrah', 'ثم يتقدم إلى مقام إبراهيم ويقرأ قوله تعالى'),
+  'السعي بين الصفا والمروة': ('umrah', 'فإذا وصل إلى المروة صعد عليها وفعل ما فعله على الصفا'),
+  'الحلق أو التقصير والتحلل': ('umrah', 'فإذا أتم السعي فإنه يحلق رأسه أو يقصره إن كان رجلاً'),
  },
 }
 MAXC = 900
 TITLE = {('hajj', 1): 'الإحرام', ('umrah', 1): 'الإحرام'}
+
+def sent_end(t, i):
+    """نهاية أول جملة مكتملة عند/بعد الموضع i (نقطة أو ؟ أو !)."""
+    j = i
+    while j < len(t):
+        if t[j] in '.؟!':
+            return j + 1
+        j += 1
+    return len(t)
 
 def segments(tab):
     """يرجّع {n: نص} — كل منسك من مرساته لحد مرساة المنسك اللي بعده في نفس الصفحة."""
     t = TXT['hajj'] if tab == 'hajj' else None
     out = {}
     for key in ('hajj', 'umrah'):
-        steps = [(n, ANCHOR[tab][n][1]) for n in ANCHOR[tab] if ANCHOR[tab][n][0] == key]
+        steps = [(t, ANCHOR[tab][t][1]) for t in ANCHOR[tab] if ANCHOR[tab][t][0] == key]
         pos = []
-        for n, anc in steps:
+        for t, anc in steps:
             if anc.startswith('re:'):
                 m = re.search(anc[3:], TXT[key]); i = m.start() if m else -1
             else:
                 i = TXT[key].find(anc)
             if i < 0:
-                print('ANCHOR-MISS', tab, n); continue
-            pos.append((i, n))
+                print('ANCHOR-MISS', tab, t); continue
+            pos.append((i, t))
         pos.sort()
         cs = clause_starts(TXT[key])
         def clause_of(i):
@@ -82,16 +91,12 @@ def segments(tab):
                 if c <= i: k = j
                 else: break
             return k
-        for idx, (i, n) in enumerate(pos):
+        for idx, (i, t) in enumerate(pos):
             k = clause_of(i)
-            endk = clause_of(pos[idx + 1][0]) if idx + 1 < len(pos) else len(cs)
             start = cs[k]
-            end = cs[endk] if endk < len(cs) else len(TXT[key])
+            end = sent_end(TXT[key], i)
             txt = TXT[key][start:end].strip()
-            if len(txt) > 1400:
-                cut = cs[clause_of(start + 1400)]
-                txt = TXT[key][start:cut].strip()
-            out[n] = (key, txt)
+            out[t] = (key, txt)
     return out
 
 def main():
@@ -104,10 +109,12 @@ def main():
         SEGT = SEG if tab == 'hajj' else SEGU
         for st in d[tab]:
             n = st['n']
-            a = ANCHOR[tab].get(n)
+            if st['title'] == 'مواقيت الإحرام':
+                continue
+            a = ANCHOR[tab].get(st['title'])
             if not a:
                 print('NO-ANCHOR', tab, n, st['title']); bad += 1; continue
-            seg = SEGT.get(n)
+            seg = SEGT.get(st['title'])
             if not seg:
                 print('NO-SEG', tab, n, st['title']); bad += 1; continue
             key, ex = seg
@@ -117,6 +124,19 @@ def main():
             if (tab, n) in TITLE: st['title'] = TITLE[(tab, n)]
             st.pop('src', None)
             st.pop('source', None)
+    # منسك مستقل: مواقيت الإحرام
+    tm = TXT['miqat']
+    i0 = tm.find('فريضة الحج من أركان الإسلام')
+    if i0 < 0: print('MIQAT ANCHOR MISS'); bad += 1
+    else:
+        end = len(tm)
+        seg = tm[i0:end].strip()
+        assert seg in tm
+        d['hajj'] = [x for x in d['hajj'] if x.get('title') != 'مواقيت الإحرام']
+        d['hajj'].insert(0, {'n': 1, 'title': 'مواقيت الإحرام', 'hukm': 'شرط',
+            'body': [{'text': seg, 'src': {'name': PAGES['miqat']['name'], 'url': PAGES['miqat']['url']}}]})
+        for i, st in enumerate(d['hajj']):
+            st['n'] = i + 1
     # بوابة التحقق: كل فقرة لازم تكون حرفية في صفحتها
     for tab in ('hajj', 'umrah'):
         for st in d[tab]:
@@ -127,21 +147,7 @@ def main():
                 url = para['src']['url']
                 key = [k for k, v in PAGES.items() if v['url'] == url][0]
                 assert para['text'] in TXT[key], (tab, st['n'], 'para not verbatim', para['text'][:60])
-    # منسك مستقل: مواقيت الإحرام
-    tm = TXT['miqat']
-    i0 = tm.find('فريضة الحج من أركان الإسلام')
-    if i0 < 0: print('MIQAT ANCHOR MISS'); bad += 1
-    else:
-        cs = clause_starts(tm)
-        end = len(tm)
-        if end - i0 > 1400:
-            end = next(c for c in cs if c > i0 + 1400)
-        seg = tm[i0:end].strip()
-        assert seg in tm
-        d['hajj'].insert(0, {'n': 1, 'title': 'مواقيت الإحرام', 'hukm': 'شرط',
-            'body': [{'text': seg, 'src': {'name': PAGES['miqat']['name'], 'url': PAGES['miqat']['url']}}]})
-        for i, st in enumerate(d['hajj']):
-            st['n'] = i + 1
+                assert para['text'].rstrip()[-1] in '.؟!', (tab, st['n'], 'para does not end a sentence', para['text'][-40:])
     if bad: print('FAILED — not writing'); return
     print('paragraphs ok; steps', len(d['hajj']), len(d['umrah']), 'bad', bad)
     if '--write' in sys.argv:

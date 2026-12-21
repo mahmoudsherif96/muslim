@@ -23,7 +23,7 @@ App.screens.ruqyah = function (v) {
         (function (it) {
           var c = App.el('div', 'card');
           c.style.marginBottom = '9px';
-          var ap = App.ruqyahAudio(it);
+          var ap = (it.au && it.au.length) ? it.au : App.ruqyahAudio(it);
           c.innerHTML = '<div class="qtext" style="font-size:var(--fs-l);line-height:1.95">' + App.esc(it.t) + '</div>' +
             '<div class="muted" style="margin-top:8px">' + App.esc(it.src) + '</div>' +
             '<div class="row" style="margin-top:8px">' +
@@ -36,7 +36,7 @@ App.screens.ruqyah = function (v) {
       }
     }
     v.appendChild(App.srcNote(d.source));
-    v.appendChild(App.el('div', 'muted', 'الصوت متاح للعناصر اللي لها تسجيل جوه التطبيق: الفاتحة والإخلاص والفلق والناس. باقي الآيات والأدعية مكتوبة بالنص، وتقدر تسمعها من مشغّل القرآن أو الأذكار.'));
+    v.appendChild(App.el('div', 'muted', 'الصوت لكل عنصر قرآني: السور كاملة بصوت المنشاوي، وآيات الرقية مسجّلة آية آية. الأدعية والأحاديث مكتوبة بالنص، وتقدر تسمع الأذكار من قسم الأذكار.'));
   });
 };
 

@@ -1,0 +1,7 @@
+
+# أدوات تصوير محلية (ما تترفعش)
+assets/_*.html
+build/
+node_modules/
+__pycache__/
+*.pyc
