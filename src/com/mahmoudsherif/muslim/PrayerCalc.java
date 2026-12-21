@@ -62,7 +62,7 @@ public class PrayerCalc {
         double nightLen = 24 - (maghrib - sunrise);
         if (!Double.isNaN(sunrise) && !Double.isNaN(maghrib) && nightLen > 0) {
             if (Double.isNaN(fajr)) fajr = sunrise - nightLen / 7;
-            if (Double.isNaN(isha) && ishaT == 0) isha = maghrib + nightLen / 7;
+            if (Double.isNaN(isha)) isha = maghrib + nightLen / 7;
         }
         return new double[]{fajr, sunrise, dhuhr, asr, maghrib, isha};
     }

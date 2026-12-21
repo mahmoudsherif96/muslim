@@ -39,5 +39,6 @@ $BT/apksigner sign --ks $HOME/muslim-release.keystore --ks-pass pass:"$KS_PASS" 
   --out build/Muslim-release.apk build/aligned.apk
 $BT/apksigner verify --print-certs build/Muslim-release.apk | head -5
 echo "[7/7] فحص الكتب من داخل الـAPK"
+python3 tools/daily_gate.py
 python3 tools/books_check.py build/Muslim-release.apk
 ls -lh build/Muslim-release.apk

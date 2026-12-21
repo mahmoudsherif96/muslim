@@ -195,36 +195,6 @@ App.screens.calendar = function (v) {
     occ.innerHTML = h;
   }
   draw();
-  var refresh = App.el('button', 'btn sm ghost', 'حدّث التقويم والمواقيت من دار الإفتاء');
-  refresh.style.marginTop = '10px';
-  var refNote = App.el('div', 'muted', '');
-  refNote.style.cssText = 'font-size:var(--fs-xs);line-height:1.8;margin-top:6px';
-  refNote.textContent = 'بيدوس إنت، مفيش تحديث تلقائي ولا في الخلفية، ومفيش أي حاجة بتتبعت.';
-  var isCairo = (function () {
-    var cc = App.settings().city || {};
-    return String(cc.n || '').indexOf('القاهرة') === 0;
-  })();
-  if (!isCairo) {
-    refresh.disabled = true;
-    refresh.style.opacity = '.55';
-    refNote.textContent = 'المواقيت الرسمية من دار الإفتاء للقاهرة بس. غيّر المدينة للقاهرة لو عايز تحدّثها.';
-  }
-  refresh.onclick = function () {
-    if (!isCairo) { App.toast('ده للقاهرة بس'); return; }
-    refresh.disabled = true;
-    refNote.textContent = 'بيجيب من دار الإفتاء…';
-    App.hijriRefresh(function (r) {
-      refresh.disabled = false;
-      var bits = [];
-      bits.push(r.times ? 'المواقيت اتظبطت على صفحة الدار' : 'المواقيت: مفيش تحديث');
-      if (r.month) bits.push('غرة ' + App.HJ_MONTHS[r.month.m - 1] + ' نزلت من الإعلان');
-      if (r.msg) bits.push(r.msg);
-      refNote.textContent = bits.join(' · ');
-      draw();
-    });
-  };
-  v.appendChild(refresh);
-  v.appendChild(refNote);
   var rowsAll = App.hijriRows();
   var annCount = 0, estCount = 0;
   for (var ri = 0; ri < rowsAll.length; ri++) { if (rowsAll[ri].s === 'iftar') annCount++; else estCount++; }

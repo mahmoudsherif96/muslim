@@ -54,7 +54,10 @@ public class MuslimWidget extends BroadcastReceiver {
             if (lat > 900 || lon > 900) return null;
             String method = sp.getString("p_method", "egypt");
             String asr = sp.getString("p_asr", "standard");
-            java.util.TimeZone tz = java.util.TimeZone.getTimeZone(sp.getString("p_tz", java.util.TimeZone.getDefault().getID()));
+            String tzId = sp.getString("p_tz", "");
+            /* فاضي معناها مفيش مدينة متظبطة — نرجع لتوقيت الجهاز، مش GMT */
+            java.util.TimeZone tz = (tzId == null || tzId.length() == 0)
+                    ? java.util.TimeZone.getDefault() : java.util.TimeZone.getTimeZone(tzId);
             Calendar now = Calendar.getInstance(tz);
             double tzHours = tz.getOffset(now.getTimeInMillis()) / 3600000.0;
             double[] t = PrayerCalc.times(now, lat, lon, tzHours, method, asr);
