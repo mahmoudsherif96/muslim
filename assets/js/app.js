@@ -47,6 +47,7 @@ window.addEventListener('load', function () {
       if (kv[0] === 'ayah') params.ayah = parseInt(kv[1], 10);
       if (kv[0] === 'ch') params.ch = parseInt(kv[1], 10);
       if (kv[0] === 'slug') params.slug = decodeURIComponent(kv[1]);
+      if (kv[0] === 'id') params.id = decodeURIComponent(kv[1] || '');
       if (kv[0] === 'q') params.q = decodeURIComponent(kv[1] || '');
       if (kv[0] === 'tab') params.tab = decodeURIComponent(kv[1] || '');
       if (kv[0] === 'p') params.p = parseInt(kv[1], 10);

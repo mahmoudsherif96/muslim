@@ -226,63 +226,7 @@ App.screens.ghazawat = function (v) {
   });
 };
 
-App.screens.tree = function (v) {
-  App.title('شجرة الأنبياء', 'من آدم إلى محمد');
-  App.load('data/tree.json', function (d) {
-    var jump = App.el('div', 'row');
-    jump.style.margin = '0 0 10px';
-    var bTop = App.el('button', 'btn sm ghost', 'إلى آدم');
-    var bEnd = App.el('button', 'btn sm ghost', 'إلى محمد');
-    jump.appendChild(bEnd); jump.appendChild(bTop);
-    v.appendChild(jump);
-
-    var wrap = App.el('div', 'card');
-    wrap.style.padding = '14px 8px 6px';
-    var inner = document.createElement('div');
-    inner.style.display = 'flex';
-    inner.style.flexDirection = 'column';
-    inner.style.alignItems = 'center';
-    var h = '';
-    for (var i = 0; i < d.trunk.length; i++) {
-      var t = d.trunk[i];
-      var isProphet = !!t.prophet;
-      var col = isProphet ? 'var(--gold2)' : 'var(--gold)';
-      if (i > 0) h += '<div style="width:2px;height:11px;background:' + (isProphet ? 'var(--gold2)' : 'var(--line2)') + '"></div>';
-      h += '<div style="text-align:center;border:1.5px solid ' + col + ';border-radius:var(--r-m);padding:5px 18px;' +
-           'background:' + (isProphet ? 'var(--tint)' : 'transparent') + '">' +
-           '<div style="font-family:var(--quran);font-size:var(--fs-l);line-height:1.5;' +
-           (isProphet ? 'color:var(--gold2);font-weight:700' : '') + '">' + App.esc(t.name) + '</div>' +
-           (t.prophet ? '<div style="font-size:var(--fs-xs);color:var(--gold2);margin-top:1px">نبي</div>' : '') +
-           (t.alias ? '<div class="muted" style="font-size:var(--fs-xs);margin-top:1px">' + App.esc(t.alias) + '</div>' : '') +
-           '</div>';
-    }
-    inner.innerHTML = h;
-    wrap.appendChild(inner);
-    v.appendChild(wrap);
-    var rows = inner.children;
-    if (rows.length) {
-      bTop.onclick = function () { rows[0].scrollIntoView({ block: 'center' }); };
-      bEnd.onclick = function () { rows[rows.length - 1].scrollIntoView({ block: 'center' }); };
-    }
-
-    v.appendChild(App.el('div', 'section-title', 'أنبياء نسبهم مش موصول في النص'));
-    var note = App.el('div', 'card');
-    note.style.padding = '12px 14px';
-    note.innerHTML = '<div class="muted" style="font-size:var(--fs-s);line-height:1.9">' + App.esc(d.bandNote) + '</div>';
-    v.appendChild(note);
-    var l = App.el('div', App.listClass());
-    v.appendChild(l);
-    for (var k = 0; k < d.band.length; k++) {
-      (function (b) {
-        l.appendChild(App.itemRow(b.name, 'افتح قصته', function () {
-          if (b.i !== null && b.i >= 0) App.go('prophet', { i: b.i });
-          else App.toast('القصة مش موجودة');
-        }, { icon: App.IC.scroll, img: App.coverURI ? App.coverURI(b.name, 'نبي', 'prophet' + b.name, 'prophet') : null }));
-      })(d.band[k]);
-    }
-    v.appendChild(App.srcNote(d.src + ' — ' + d.ch + '، ' + d.ref + '. العمود منسوخ من النص زي ما هو، والأنبياء اللي نسبهم مش موصول في النص مش مرسوم لهم خط.'));
-  });
-};
+/* شجرة الأنبياء: بقت في js/tree.js — عقد ووصلات بمصادر */
 
 App.screens.sahaba = function (v) {
   App.title('الصحابة', 'من كتب الحديث — بالنص والرقم');
