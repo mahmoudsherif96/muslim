@@ -21,7 +21,7 @@
 
 الزرار بيوصل على أصل الـrelease الثابت:
 
-`https://github.com/mahmoudsherif96/muslim/releases/download/v1.0/muslim-1261aa.apk`
+`https://github.com/mahmoudsherif96/muslim/releases/download/v1.0/muslim-1261ai.apk`
 
 اسم الأصل فيه رقم البناء، فلينك التحميل بيتغيّر مع كل بناء — وده المقصود: اللي بينزّل يعرف من اسم الملف إنه نزّل النسخة الصح. والـrelease فيه أصل واحد بس.
 
